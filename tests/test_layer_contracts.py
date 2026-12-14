@@ -72,7 +72,7 @@ _REPORT_CONSTANTS = "verify_lab/report/constants.py"
 # 나중에 통합해서 사라지는 것은 막지 않는다.
 #
 # **이 목록이 비어 있지 않은 것이 정상이다.** 같은 한글 단어가 계층마다 다른 것을 가리키는 자리가
-# 실재하고, 그 사실은 `src/verify_lab/CLAUDE.md` 「매매 산출물 계약」이 이미 명시했다
+# 실재하고, 그 사실은 `src/verify_lab/CLAUDE.md` 「어디까지가 공통이고 어디부터 그 검증의 것인가」가 이미 명시했다
 _REPORT_LABEL_COLLISIONS = {
     # 매매 계층의 거래내역 헤더다 — `report` 와 같은 «거는 방향»이다. 같은 낱말을 다른 뜻(기초지수가 오른 날인지)으로
     # 쓰는 배수 검증을 되살리면(`docs/조사/레버리지_ETF_괴리.md` 「재현 방법」) 그 파일도 여기 다시 넣는다
@@ -1085,7 +1085,7 @@ class TestStudyPackageComposition:
 class TestCommonLayerReexport:
     """공통 계층의 이름은 **소유자에서 직접** 가져온다
 
-    `src/verify_lab/CLAUDE.md` 「매매 계층 구성 계약」이 **기각안으로 명시한 패턴**이다 —
+    `.claude/rules/layer-execution.md` 「매매 계층 구성 계약」이 **기각안으로 명시한 패턴**이다 —
     그 경로가 지원되는 한 옛 사슬이 언제든 되살아나고, 실제로 테스트 하나가 그 경로로 들어와
     소유자가 바뀌어도 통과하는 상태였다.
 

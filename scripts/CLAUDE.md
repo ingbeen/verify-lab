@@ -3,6 +3,7 @@
 > CRITICAL: CLI 계층 작업 전에 이 문서를 반드시 읽어야 합니다.
 > 프로젝트 전반의 공통 규칙은 [루트 CLAUDE.md](../CLAUDE.md),
 > 패키지 아키텍처는 [src/verify_lab/CLAUDE.md](../src/verify_lab/CLAUDE.md)를 참고하세요.
+> 스크립트가 지키는 실행 계층 계약은 [.claude/rules/layer-studies.md](../.claude/rules/layer-studies.md) 「실행 계층 계약」입니다 — 경로 규칙이라 `scripts/` 파일을 열어도 실리지 않으니 직접 엽니다.
 
 ## 폴더 목적
 
@@ -118,7 +119,7 @@
 ### 요약과 파일 이름을 CLI 가 갖지 않는 이유
 
 둘 다 **여기 두면 반드시 갈라지고, 갈라져도 예외가 나지 않습니다** — 실물 사례와 계약은
-[src/verify_lab/CLAUDE.md](../src/verify_lab/CLAUDE.md) 「검증 계층도 `row_counts` 의 키가 파일 이름입니다」가 SoT 입니다.
+[.claude/rules/layer-execution.md](../.claude/rules/layer-execution.md) 「검증 계층도 `row_counts` 의 키가 파일 이름입니다」가 SoT 입니다.
 
 > 🔴 **`scripts/` 는 거의 테스트 대상이 아닙니다.** 이 저장소의 테스트는 `src` 모듈에 붙으므로
 > CLI 가 깨져도 타입 검사와 계약 테스트를 통과합니다 — **실제로 실행해야만 드러납니다.**

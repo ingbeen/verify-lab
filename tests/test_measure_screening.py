@@ -144,7 +144,7 @@ class TestGateInputs:
 
         **셋 다 키워드 전용이고 기본값이 없다.** `tradable` 에 기본이 있으면 참고용 대상을 받는
         호출처가 인자를 빠뜨렸을 때 틀린 판정이 조용히 나간다
-        (`src/verify_lab/CLAUDE.md` 「`tradable` 은 인자이고 기본값이 없다」).
+        (`.claude/rules/layer-execution.md` 「`tradable` 은 인자이고 기본값이 없다」).
 
         Given: 게이트 함수
         When: 인자 목록을 봤을 때

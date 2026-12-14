@@ -169,7 +169,7 @@ verify-lab은 **검증되지 않은 매매법이 통계적으로 의미가 있�
 ##### 판정에 쓰지 않는 값도 산출물에 남습니다
 
 기준선 · 손익비 · 우연확률 · 시기 5행은 판정에 쓰지 않지만 **지우지 않습니다** — 어느 파일에 왜 남는지는
-[src/verify_lab/CLAUDE.md](src/verify_lab/CLAUDE.md) 「판정에 쓰지 않는 값이 남는 자리」가 SoT 입니다.
+[.claude/rules/layer-execution.md](.claude/rules/layer-execution.md) 「판정에 쓰지 않는 값이 남는 자리」가 SoT 입니다.
 
 **게이트를 넘어도 표본 독립성은 따로 봅니다**(원칙 3·5).
 **후보는 자격이지 발견이 아닙니다.**
@@ -192,7 +192,7 @@ verify-lab은 **검증되지 않은 매매법이 통계적으로 의미가 있�
 그래서 **`1차 판정` 이 실리는 성적표에 기준선 열을 두지 않습니다.** 판정에 쓰지 않는 축을 판정 옆에 두면
 읽는 사람이 그것으로 거릅니다 — 실제로 「기준선과 같으니 그냥 들고 있는 것과 다를 바 없다」는
 잘못된 탈락 근거로 읽혔습니다. **값은 같은 폴더에 그대로 있습니다** — 어느 파일인지는
-[src/verify_lab/CLAUDE.md](src/verify_lab/CLAUDE.md) 「판정에 쓰지 않는 값이 남는 자리」 표의 「기준선 · 기준선 대비 차이」 행이 말합니다.
+[.claude/rules/layer-execution.md](.claude/rules/layer-execution.md) 「판정에 쓰지 않는 값이 남는 자리」 표의 「기준선 · 기준선 대비 차이」 행이 말합니다.
 
 #### 매매 수수료와 슬리피지는 사용자가 별도로 요청할 때만 넣습니다 (2026-09-06 확정)
 
@@ -213,7 +213,7 @@ verify-lab은 **검증되지 않은 매매법이 통계적으로 의미가 있�
   모든 검증 결과는 `docs/<등급>/<매매법>/결과.md`(조사는 한 장 `docs/조사/<이름>.md`)에 남깁니다.
 - **국내 종목은 코드가 아니라 종목명으로 부릅니다.** 대화에서 표를 낼 때도, 문서를 쓸 때도
   `229200` 이 아니라 `KODEX 코스닥150` 입니다. 코드는 이름 뒤에 괄호로 덧붙일 수 있지만
-  **코드만 적지 않습니다.** 산출물 CSV 의 같은 규칙과 그 근거는 [src/verify_lab/CLAUDE.md](src/verify_lab/CLAUDE.md)
+  **코드만 적지 않습니다.** 산출물 CSV 의 같은 규칙과 그 근거는 [.claude/rules/layer-report.md](.claude/rules/layer-report.md)
   「종목은 코드가 아니라 이름으로 냅니다」가 SoT입니다.
 
 ---
@@ -256,7 +256,7 @@ verify-lab은 **검증되지 않은 매매법이 통계적으로 의미가 있�
 | 폴더 | 무엇 · 상세 |
 | --- | --- |
 | `.claude/rules/` | 경로별 자동 로드 규칙 |
-| `src/verify_lab/` | 패키지 — 계층과 계약은 [src/verify_lab/CLAUDE.md](src/verify_lab/CLAUDE.md) |
+| `src/verify_lab/` | 패키지 — 계층은 [src/verify_lab/CLAUDE.md](src/verify_lab/CLAUDE.md), 계층별 계약은 `.claude/rules/layer-*.md`(색인은 그 문서 「계층 간 계약」) |
 | `scripts/` | CLI 스크립트 — [scripts/CLAUDE.md](scripts/CLAUDE.md) |
 | `tests/` | 테스트 — [tests/CLAUDE.md](tests/CLAUDE.md) |
 | `docs/` | `COMMANDS.md` · 등급 폴더(`검증/` · `매매/` · `조사/`) — 배치는 `.claude/rules/docs.md` |

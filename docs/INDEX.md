@@ -16,7 +16,12 @@
 | [../CLAUDE.md](../CLAUDE.md) | 측정의 원칙 · 후보 판정 기준 · 프로젝트 전반 규칙 | 항상 |
 | [MEMORY.md](MEMORY.md) | 모르면 틀리는 작업 방식 — 다른 문서에 자리가 없는 것만 | 항상 (`CLAUDE.md` 가 `@import`) |
 | [../.claude/rules/session-bootstrap.md](../.claude/rules/session-bootstrap.md) | 세션 진입 순서 | 항상 |
-| [../src/verify_lab/CLAUDE.md](../src/verify_lab/CLAUDE.md) | 계층 분리 · 절대 원칙 · 계층 간 계약 · 산출물 계약 | `src/verify_lab/` 를 Read 할 때 |
+| [../src/verify_lab/CLAUDE.md](../src/verify_lab/CLAUDE.md) | 계층 구조 · 상수 관리 · 절대 원칙 · 데이터 저장 · 매매법 이름 계약 · 계층 계약 색인 | `src/verify_lab/` 를 Read 할 때 |
+| [../.claude/rules/layer-execution.md](../.claude/rules/layer-execution.md) | 매매 계층 구성 · 매매 산출물 계약 | `src/verify_lab/{execution,studies}/**` · `src/verify_lab/measure/screening.py` · `src/verify_lab/report/{constants,run_summary,writer}.py` 를 Read 할 때 |
+| [../.claude/rules/layer-data.md](../.claude/rules/layer-data.md) | 받은 사본 규칙 · 단일 값 시계열 계약 | `src/verify_lab/{data,execution,studies}/**` · `src/verify_lab/common_constants.py` · `src/verify_lab/report/copy_check.py` 를 Read 할 때 |
+| [../.claude/rules/layer-measure.md](../.claude/rules/layer-measure.md) | forward return · 베이스라인·통계 · 비중첩 표본 계약 | `src/verify_lab/{measure,execution,studies}/**` 를 Read 할 때 |
+| [../.claude/rules/layer-report.md](../.claude/rules/layer-report.md) | 출력 계약 | `src/verify_lab/{report,execution,studies}/**` 를 Read 할 때 |
+| [../.claude/rules/layer-studies.md](../.claude/rules/layer-studies.md) | 이벤트 정의 · 실행 계층 · 이벤트가 없는 검증의 계약 | `src/verify_lab/studies/**` 를 Read 할 때 |
 | [../scripts/CLAUDE.md](../scripts/CLAUDE.md) | CLI 계층 책임 · 인자 정책 | `scripts/` 를 Read 할 때 |
 | [../tests/CLAUDE.md](../tests/CLAUDE.md) | 필수 테스트 · 허용오차 · 파일 격리 | `tests/` 를 Read 할 때 |
 | [../.claude/rules/docs.md](../.claude/rules/docs.md) | 살아있는 문서의 역할 · 시제 · 게이트 값을 적지 않는 규약 · 남길 자리 | `docs/**` 를 Read 할 때 |

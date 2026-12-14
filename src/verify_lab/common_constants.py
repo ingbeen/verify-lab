@@ -74,7 +74,7 @@ SERIES_REQUIRED_COLUMNS: Final = [COL_DATE, COL_VALUE]
 # ============================================================
 
 # quant-data 사본의 이름 그대로(그 저장소 결정 Q33) — 어긋나면 「파일 없음」으로만 드러나 한 곳에서 정함
-# (`src/verify_lab/CLAUDE.md` 「받은 사본 규칙」). 지수는 야후 심볼(`^GSPC`)이 든 원본가 이름
+# (`.claude/rules/layer-data.md` 「받은 사본 규칙」). 지수는 야후 심볼(`^GSPC`)이 든 원본가 이름
 MARKET_FILE_TEMPLATE: Final = "{ticker}_raw.csv"
 ADJUSTED_FILE_TEMPLATE: Final = "{ticker}_adjusted.csv"
 
@@ -83,7 +83,7 @@ ADJUSTED_FILE_TEMPLATE: Final = "{ticker}_adjusted.csv"
 # ============================================================
 
 # 결과 CSV · 판단용 차트의 가격 자릿수 — 입력 사본은 6자리(quant-data 결정 Q6), 내보낼 때만 깎음
-# (자릿수 규칙표는 `~/.claude/rules/python.md` · 근거는 `src/verify_lab/CLAUDE.md` 「받은 사본 규칙」)
+# (자릿수 규칙표는 `~/.claude/rules/python.md` · 근거는 `.claude/rules/layer-data.md` 「받은 사본 규칙」)
 PRICE_DECIMALS: Final = 4
 
 # ============================================================

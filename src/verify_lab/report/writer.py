@@ -206,7 +206,7 @@ def save_run_summary(directory: Path, payload: Mapping[str, Any]) -> Path:
     난수를 쓴 계산은 **시드가 여기 남아야 재현된다.**
 
     **절대경로가 든 요약은 거부한다.** 요약이 담는 것은 경로가 아니라 파일 이름이라는 것이
-    계약이고(`src/verify_lab/CLAUDE.md` 실행 요약), 이 함수가 `summary.json` 을 쓰는 유일한
+    계약이고(`.claude/rules/layer-report.md` 「요약이 담는 것은 경로가 아니라 «파일 이름»」), 이 함수가 `summary.json` 을 쓰는 유일한
     자리라 여기서 막으면 검증과 매매가 한꺼번에 덮인다. 검사를 검증마다 두면 **한 곳만 빠져도
     아무 신호가 없다** — 실제로 그렇게 커밋된 요약 11개에 mac 과 WSL 두 PC 의 경로가 섞였다.
 

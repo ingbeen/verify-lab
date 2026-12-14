@@ -11,12 +11,18 @@ AI 모델이 없는 파일을 찾거나 있는 파일을 놓친다. 이 프로�
 - 세션 시작 규칙이 조건 없이 로드되는가 (진입 경로 보장)
 - 걷어낸 문서가 되살아나지 않았는가 (「앞으로의 계획」·개인 운용 상태 재유입 차단)
 - 조사 등급 아래에 폴더가 없는가 (조사 문서는 한 장)
+- 규칙 문서(`.claude/rules/` 와 모든 `CLAUDE.md`)가 INDEX 에 등록됐는가
+- 경로 규칙의 `paths` 를 빠짐없이 읽을 수 있고, 글롭마다 저장소 파일을 무는가
+- 필요할 때 실리는 규칙 문서가 글자 한도 아래인가
 """
 
+import os
 import re
 from pathlib import Path
 
 import pytest
+
+from verify_lab.tracks import GRADE_STUDY, GRADE_SURVEY, GRADE_TRADING
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 INDEX_PATH = PROJECT_ROOT / "docs" / "INDEX.md"
@@ -51,6 +57,17 @@ REMOVED_DOCUMENTS = (
     "docs/research/CLAUDE.md",  # 옛 자리. 되살아나면 규칙이 두 벌이 된다
     "docs/context",  # 개인 운용 상태. 되살아나면 세션이 포트폴리오를 전제로 판단한다
 )
+
+RULES_DIR = PROJECT_ROOT / ".claude" / "rules"
+WORKTREES_DIR = PROJECT_ROOT / ".claude" / "worktrees"
+NON_PROJECT_DIRS = frozenset(
+    {".git", ".venv", "venv", "storage", "node_modules", "__pycache__", ".pytest_cache", ".ruff_cache"}
+)
+RULE_TABLE_HEADING = "## 1. 규칙 문서"
+ON_DEMAND_CHAR_LIMIT = 40_000
+EMPTY_ALLOWED_GRADE_GLOBS = frozenset(f"docs/{grade}/**" for grade in (GRADE_STUDY, GRADE_TRADING, GRADE_SURVEY))
+PATHS_KEY = re.compile(r"^paths\s*:(.*)$")
+PATHS_ITEM = re.compile(r"""^\s*-\s+(?:"([^"]+)"|'([^']+)'|([^\s"'#*&!|>%@`\[\]{},?:][^#]*?))\s*(?:#.*)?$""")
 
 
 def _index_text() -> str:
@@ -101,6 +118,84 @@ def _front_matter(text: str) -> str:
         if line.strip() == "---":
             return "\n".join(lines[1:index])
     return ""
+
+
+def _rule_table_links() -> set[Path]:
+    text = _index_text()
+    start = text.find(RULE_TABLE_HEADING)
+    if start < 0:
+        return set()
+    end = text.find("\n## ", start + len(RULE_TABLE_HEADING))
+    section = text[start : end if end >= 0 else len(text)]
+    return {
+        (INDEX_PATH.parent / raw.split("#")[0]).resolve()
+        for raw in MARKDOWN_LINK.findall(section)
+        if not raw.startswith(("http://", "https://", "#", "mailto:"))
+    }
+
+
+def _claude_md_files() -> list[Path]:
+    found: list[Path] = []
+    for directory, subdirs, files in os.walk(PROJECT_ROOT):
+        subdirs[:] = [
+            name for name in subdirs if name not in NON_PROJECT_DIRS and Path(directory, name) != WORKTREES_DIR
+        ]
+        if "CLAUDE.md" in files:
+            found.append(Path(directory) / "CLAUDE.md")
+    return sorted(found)
+
+
+def _rule_documents() -> list[Path]:
+    return sorted([*RULES_DIR.rglob("*.md"), *_claude_md_files()])
+
+
+def _paths_entries(front_matter: str) -> tuple[list[str], list[str]] | None:
+    lines = front_matter.splitlines()
+    starts = [index for index, line in enumerate(lines) if PATHS_KEY.match(line)]
+    if not starts:
+        return None
+
+    start = starts[0]
+    inline = lines[start].split(":", 1)[1].strip()
+    globs: list[str] = []
+    unreadable: list[str] = [lines[start]] if inline and not inline.startswith("#") else []
+    for line in lines[start + 1 :]:
+        if not line.strip() or line.strip().startswith("#"):
+            continue
+        if not (line[0].isspace() or line.startswith("-")):
+            break
+        matched = PATHS_ITEM.match(line)
+        if matched is None:
+            unreadable.append(line)
+        else:
+            globs.append(next(group for group in matched.groups() if group))
+    return globs, unreadable
+
+
+def _path_scoped_rules() -> list[tuple[Path, tuple[list[str], list[str]]]]:
+    scoped: list[tuple[Path, tuple[list[str], list[str]]]] = []
+    for rule in sorted(RULES_DIR.rglob("*.md")):
+        entries = _paths_entries(_front_matter(rule.read_text(encoding="utf-8")))
+        if entries is not None:
+            scoped.append((rule, entries))
+    return scoped
+
+
+def _project_files(pattern: str) -> list[Path]:
+    search = f"{pattern}/*" if pattern.endswith("**") else pattern
+    return [path for path in PROJECT_ROOT.glob(search) if path.is_file() and "__pycache__" not in path.parts]
+
+
+def _glob_problem(pattern: str) -> str | None:
+    if pattern in EMPTY_ALLOWED_GRADE_GLOBS:
+        return None
+    try:
+        matched = _project_files(pattern)
+    except Exception as error:
+        return f"는 글롭으로 읽을 수 없습니다({error}) — 저장소 루트 기준 상대 경로로 쓰고, `**` 은 경로 한 칸 전체로만 씁니다"
+    if matched:
+        return None
+    return "가 저장소 파일을 하나도 물지 않아 이 규칙이 거기서 실리지 않습니다 — 경로 오타를 고치고, 중괄호 글롭은 항목을 나눠 씁니다"
 
 
 def test_index_exists() -> None:
@@ -236,4 +331,85 @@ def test_removed_documents_stay_removed(removed: str) -> None:
         f"걷어낸 문서가 되살아났습니다: {removed}\n"
         "  그 경로를 지우세요. 되살려야 한다면 tests/test_index.py 의 REMOVED_DOCUMENTS 에서\n"
         "  그 줄과 사유를 먼저 고치세요 (사유는 그 줄 끝 주석, 없으면 목록 위 주석에 있습니다)"
+    )
+
+
+def test_규칙_문서는_모두_INDEX_규칙_문서_절에_등록돼_있다() -> None:
+    linked = _rule_table_links()
+
+    unregistered = [path for path in _rule_documents() if path.resolve() not in linked]
+
+    assert linked, f"docs/INDEX.md 에서 「{RULE_TABLE_HEADING}」 절을 찾지 못했습니다 — 절 제목을 바꿨으면 이 테스트의 RULE_TABLE_HEADING 도 고칩니다"
+    assert (
+        not unregistered
+    ), "INDEX 「규칙 문서」 표에 없는 규칙 문서가 있습니다 — docs/INDEX.md 에 행을 더하고 로드 칸에 실리는 때를 적습니다:\n" + "\n".join(
+        f"  - {path.relative_to(PROJECT_ROOT)}" for path in unregistered
+    )
+
+
+@pytest.mark.parametrize(
+    ("front_matter", "expected"),
+    [
+        ("paths:\n  - \"docs/**\"\n  - 'src/a.py'\n  - scripts/*.py", (["docs/**", "src/a.py", "scripts/*.py"], [])),
+        ("paths:\n- docs/**", (["docs/**"], [])),
+        ('paths: ["docs/**"]', ([], ['paths: ["docs/**"]'])),
+        ('paths:\n  - "docs/**"\n  docs/x\nother: 1', (["docs/**"], ["  docs/x"])),
+        ('paths: # 주석\n  - "a/**" # 끝 주석\n# 첫 칸 주석\n  # 들여쓴 주석\n  - b/**', (["a/**", "b/**"], [])),
+        ("paths:\n  - **/*.py\n  - *.md", ([], ["  - **/*.py", "  - *.md"])),
+        ("description: x", None),
+    ],
+)
+def test_paths_항목을_YAML_꼴대로_읽고_못_읽은_줄을_남긴다(front_matter: str, expected: tuple[list[str], list[str]] | None) -> None:
+    assert _paths_entries(front_matter) == expected
+
+
+@pytest.mark.parametrize(
+    ("pattern", "passes"),
+    [
+        ("src/verify_lab/studies/**", True),
+        ("docs/검증/**", True),
+        ("docs/없는_등급/**", False),
+        ("src/verify_lab/studys/**", False),
+        ("src/verify_lab/studies/**/", False),
+        ("/src/verify_lab/**", False),
+        ("src/**.py", False),
+        (".", False),
+        ("./", False),
+    ],
+)
+def test_글롭_판정은_파일을_무는_글롭과_빈_등급_폴더만_통과시키고_읽을_수_없는_글롭에서_멈추지_않는다(pattern: str, passes: bool) -> None:
+    assert (_glob_problem(pattern) is None) == passes
+
+
+def test_경로_규칙의_paths_는_빠짐없이_읽히고_글롭마다_저장소_파일을_문다() -> None:
+    rules = _path_scoped_rules()
+
+    problems: list[str] = []
+    for rule, (globs, unreadable) in rules:
+        name = rule.relative_to(PROJECT_ROOT)
+        problems += [
+            f'  - {name}: paths 의 이 줄을 읽지 못했습니다 — 항목은 `- "글롭"` 꼴로 한 줄에 하나씩 씁니다: {line.strip()}' for line in unreadable
+        ]
+        if not globs:
+            problems.append(f"  - {name}: paths 에 항목이 없습니다")
+        problems += [f"  - {name}: 「{pattern}」 {problem}" for pattern in globs if (problem := _glob_problem(pattern))]
+
+    assert rules, f"paths 가 있는 경로 규칙을 하나도 찾지 못했습니다: {RULES_DIR.relative_to(PROJECT_ROOT)}"
+    assert not problems, "경로 규칙의 paths 가 어긋났습니다:\n" + "\n".join(problems)
+
+
+def test_필요할_때_실리는_규칙_문서는_글자_한도_아래다() -> None:
+    on_demand = [rule for rule, _ in _path_scoped_rules()] + [
+        path for path in _claude_md_files() if path.parent != PROJECT_ROOT
+    ]
+
+    oversized = {
+        path: size for path in on_demand if (size := len(path.read_text(encoding="utf-8"))) > ON_DEMAND_CHAR_LIMIT
+    }
+
+    assert not oversized, (
+        f"필요할 때 실리는 규칙 문서가 {ON_DEMAND_CHAR_LIMIT:,}자를 넘습니다 — 200K 문맥에서는 앞부분만 실리고 나머지는 Read 로 열 때까지 빠집니다"
+        "(Claude Code 공식 memory 문서 「Claude ignores the end of my subdirectory CLAUDE.md」 · 2026-12-13 확인)."
+        " 절을 다른 규칙 파일로 나눕니다:\n"
+        + "\n".join(f"  - {path.relative_to(PROJECT_ROOT)}: {size:,}자" for path, size in oversized.items())
     )

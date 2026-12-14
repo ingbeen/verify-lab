@@ -25,7 +25,7 @@ from verify_lab.report.constants import PERCENT_DECIMALS
 
 # **`판정가능` 관련 이름을 여기서 다시 내보내지 않는다.** 옛 경로가 살아 있으면 소유자를 옮겨도
 # 그 경로로 들어오는 코드와 테스트가 그대로 통과해 이동이 실제로 일어났는지 확인할 방법이 없다
-# (`src/verify_lab/CLAUDE.md` 「매매 계층 구성 계약」의 기각안). 쓰는 쪽이 소유자에서 직접 가져온다
+# (`.claude/rules/layer-execution.md` 「매매 계층 구성 계약」의 기각안). 쓰는 쪽이 소유자에서 직접 가져온다
 
 # ============================================================
 # 산출물 파일 이름
@@ -39,7 +39,7 @@ from verify_lab.report.constants import PERCENT_DECIMALS
 # **한글인 이유**: CSV 헤더가 이미 전부 한글이라 파일명만 영문일 이유가 없다.
 # `git config core.precomposeunicode` 가 `true` 라 두 PC 사이에서 깨지지 않는다.
 # **원자료·검정 표는 영문으로 둔다** — 경계는 「중요도」가 아니라 「종류」다
-# (`src/verify_lab/CLAUDE.md` 「매매 산출물 계약」 파일 이름의 언어)
+# (`.claude/rules/layer-execution.md` 「매매 산출물 계약」 파일 이름의 언어)
 SUMMARY_FILENAME: Final = "성적표.csv"
 TRADES_FILENAME: Final = "거래내역.csv"
 
@@ -231,7 +231,7 @@ def named_stop_value(name: str) -> str:
 
 # **매매법 이름이 붙은 절에 두지 않는다.** 매매법 전부가 쓰는 공통 컬럼인데 그 자리에 있으면
 # 섹션 이름이 사실과 달라 「이 매매법 전용」으로 읽힌다
-# (`src/verify_lab/CLAUDE.md` 「매매 산출물 계약」)
+# (`.claude/rules/layer-execution.md` 「매매 산출물 계약」)
 DISPLAY_ENTRY_DATE: Final = "진입일"
 DISPLAY_EXIT_DATE: Final = "청산일"
 DISPLAY_EXIT_PRICE: Final = "청산가"
@@ -248,7 +248,7 @@ DISPLAY_WORST_HOLD: Final = "보유 중 최악(%)"
 
 # **「장중 손절을 걸 수 있었는가」를 별도 컬럼으로 두지 않는다.** `DISPLAY_STOP_LEVEL` 의
 # `STOP_NOT_MEASURABLE_LABEL` 이 그 사실을 이미 말하므로 완전히 유도되는 값이다.
-# **잴 수 없는 «이유»**(지수는 종가만 있다 — `src/verify_lab/CLAUDE.md` 「지수의 저장 형태」)는 값이 아니라
+# **잴 수 없는 «이유»**(지수는 종가만 있다 — `.claude/rules/layer-data.md` 「지수의 저장 형태」)는 값이 아니라
 # `summary.json` 의 `notes` 와 규칙 문서가 담는다
 
 

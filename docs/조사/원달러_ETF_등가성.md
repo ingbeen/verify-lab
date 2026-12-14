@@ -379,7 +379,7 @@ NAV 대비 +21.85% 튀었고 다음 날 되돌아왔다(§14.3). NAV 는 정상�
 원본가 계열(`261240_max.csv`·`261250_max.csv`)도 함께 받아 둡니다. 원문 §11.3 이 요구하는
 **본검증 기준은 수정 종가**이며, 원본가는 원문 §16.4 의 프리미엄/디스카운트 대조용입니다.
 
-시계열을 `storage/series/` 에 따로 두는 이유와 두 로더의 판정 차이는 `src/verify_lab/CLAUDE.md`
+시계열을 `storage/series/` 에 따로 두는 이유와 두 로더의 판정 차이는 `.claude/rules/layer-data.md`
 「단일 값 시계열 계층 계약」이 SoT 입니다.
 
 ---
@@ -906,7 +906,7 @@ git checkout 2faa555 -- <경로…>
 | --- | --- |
 | `src/verify_lab/common_constants.py` | `CALENDAR_DAYS_PER_YEAR` — 이론값 · 실효 비용의 이자 일할(결정 C14) |
 | `src/verify_lab/data/constants.py` | **2026-11-12 에 파일째 지웠다** — `git show c3a2641:src/verify_lab/data/constants.py` 로 꺼내고 `SERIES_NOT_FOUND_TEMPLATE` 을 더한다. ECOS · FRED 수집기가 쓴다 |
-| `src/verify_lab/CLAUDE.md` | 「이벤트가 없는 검증의 계약」(원문은 §15 의 같은 이름 절) · 「종목은 코드가 아니라 이름으로 냅니다」 표의 「범위를 「대상 목록」으로 말하지 않는 검증도 있습니다」 행(원문은 §15 — 되살린 runner 는 `datasets` 대신 `inputs` 를 낸다) · 「단일 값 시계열 계층 계약」의 ECOS 비밀값 행 |
+| `.claude/rules/layer-studies.md` · `.claude/rules/layer-report.md` · `.claude/rules/layer-data.md` | 「이벤트가 없는 검증의 계약」(원문은 §15 의 같은 이름 절) · 「종목은 코드가 아니라 이름으로 냅니다」 표의 「범위를 「대상 목록」으로 말하지 않는 검증도 있습니다」 행(원문은 §15 — 되살린 runner 는 `datasets` 대신 `inputs` 를 낸다) · 「단일 값 시계열 계층 계약」의 ECOS 비밀값 행 |
 | `tests/test_layer_contracts.py` | 레이블 겹침 허용목록(`_REPORT_LABEL_COLLISIONS` · `_KNOWN_LABEL_DUPLICATES`)의 이 패키지 항목 — **`실제(%)` 는 레버리지_ETF_괴리와의 짝 어휘라 둘을 «함께» 되살릴 때만 넣는다** — 한쪽만이면 겹침이 아니라 `test_허용목록이_실제_겹침만_담는다` 가 실패한다 |
 | `tests/test_report_writer.py` | 실제 이름 검사(`test_accepts_every_real_track_name`)의 `TRACK_NAME` import 한 줄과 프로브 이름 `ecos_probe` |
 | `docs/COMMANDS.md` · `scripts/CLAUDE.md` | 실행 · ECOS · FRED 명령과 메타 타입 행(`usdkrw_equivalence` · `ecos_collect` · `fred_collect` · `ecos_probe`) |

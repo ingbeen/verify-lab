@@ -1575,7 +1575,7 @@ def display_tables(outputs: StudyOutputs) -> dict[str, pd.DataFrame]:
     CSV 에서 찾지 못한다.
 
     **빈 표는 내지 않는다** — 저장 계층이 빈 표를 거부하고, 행 수는 요약이 `0` 으로 남긴다
-    (`src/verify_lab/CLAUDE.md` 「`row_counts` 의 `0` 은 「파일이 없다」는 뜻입니다」).
+    (`.claude/rules/layer-execution.md` 「`row_counts` 의 `0` 은 「파일이 없다」는 뜻입니다」).
 
     Args:
         outputs: 실행 산출물

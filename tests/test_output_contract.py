@@ -185,7 +185,7 @@ TAIL_HALVING_CYCLE_TRADES = ("하드포크 몫(%p)",)
 # 사건 번호를 넘기는 매매법만 내는 컬럼. 손으로 박는다(머리말)
 EVENT_COLUMN = "사건"
 
-# 실행 요약의 대상별 기록에 제외 건수를 담는 키. **계약이 키 이름 자체를 정한다**(`src/verify_lab/CLAUDE.md`
+# 실행 요약의 대상별 기록에 제외 건수를 담는 키. **계약이 키 이름 자체를 정한다**(`.claude/rules/layer-execution.md`
 # 「매매 산출물 계약」). 한 매매법의 상수를 빌리면 그 매매법이 이름을 바꾸는 순간 검사가 따라가, 틀린 쪽은
 # 통과하고 맞는 쪽이 실패한다
 EXCLUDED_COUNT_KEY = "excluded_count"
@@ -413,7 +413,7 @@ def midterm_cycle_outputs(tmp_path_factory: pytest.TempPathFactory) -> MidtermCy
     """합성 시세와 합성 지수로 **인자 없이** 돈 중간선거_사이클 결과.
 
     **매매법마다 픽스처가 하나씩 있어야 한다.** 이 파일이 매매법 전부를 검사한다고
-    `src/verify_lab/CLAUDE.md` 가 적어 두었는데 새 매매법을 넣고 여기 픽스처를 안 만들면
+    `.claude/rules/layer-execution.md` 가 적어 두었는데 새 매매법을 넣고 여기 픽스처를 안 만들면
     **그 문장이 거짓이 되고, 성적표·거래내역의 컬럼이 비어 나가도 통과한다** — 그래서
     `TestCoverage` 가 레지스트리의 매매법과 `METHOD_SPECS` 를 대조한다.
 
@@ -903,7 +903,7 @@ class TestPeriods:
               둘 다 없으면 몇 건이 왜 빠졌는지가 **어디에도 남지 않는다.**
 
         **각 매매법이 실제로 쓰는 키를 지목해 검사한다.** `rule` 안은 고정하지 않는 것이
-        계약이므로(`src/verify_lab/CLAUDE.md`), 「사전이 든 목록」을 훑으면 나중에 다른
+        계약이므로(`.claude/rules/layer-execution.md`), 「사전이 든 목록」을 훑으면 나중에 다른
         목록이 하나 생기는 것만으로 이 테스트가 엉뚱하게 깨진다.
 
         Given: 그 매매법의 실행 요약
@@ -1048,7 +1048,7 @@ class TestFilenames:
         **판정표는 이름이 없다** — 1차 판정은 성적표 안의 컬럼이다.
         **`통계.csv` 와 `측정.csv` 는 담는 축이 다른 두 표다** — 측정 격자를 확정 칸으로 좁힌
         매매법이 `측정.csv` 를, 좁히지 않은 매매법이 `통계.csv` 를 낸다
-        (`src/verify_lab/CLAUDE.md` 「`측정.csv`」).
+        (`.claude/rules/layer-execution.md` 「`측정.csv`」).
 
         Given: 체결 계층과 출력 계층의 상수 모듈
         When: 파일명 상수를 읽었을 때

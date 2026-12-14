@@ -207,7 +207,7 @@ def baseline_entries(trading_days: pd.DatetimeIndex, start: pd.Timestamp) -> pd.
     """기준선 진입일 — 시작일(첫 반감기일)부터 **매일**이다.
 
     **시작일을 첫 반감기로 두는 것**은 「기준선 모집단은 신호군과 같은 기간」이라는 실행 계층 계약 때문이다
-    (`src/verify_lab/CLAUDE.md`). 그 앞의 거래(2011 년의 거품·붕괴와 얇은 거래)를 넣으면 기준선 대비 차이에
+    (`.claude/rules/layer-studies.md`). 그 앞의 거래(2011 년의 거품·붕괴와 얇은 거래)를 넣으면 기준선 대비 차이에
     「그 사이 시장이 어땠는가」가 섞인다.
 
     Args:

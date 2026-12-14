@@ -1,7 +1,7 @@
 """실행 요약의 **데이터셋 한 줄** — 계층을 가리지 않는 소유자
 
 `summary.json` 의 `datasets` 는 「무엇을 어느 기간으로 쟀는가」를 담는 자리이며
-**범위의 SoT** 다(`src/verify_lab/CLAUDE.md` 출력 계약). 검증도 매매도 같은 줄을 낸다.
+**범위의 SoT** 다(`.claude/rules/layer-report.md` 출력 계약). 검증도 매매도 같은 줄을 낸다.
 
 **소유자가 `report` 인 이유는 계층 방향이다.** 이 줄을 매매 계층(`execution`)이 가지면 검증
 runner 가 `execution` 에 기대야 해 검증마다 각자 만들게 되고,

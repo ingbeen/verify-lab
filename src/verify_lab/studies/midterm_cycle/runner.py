@@ -306,7 +306,7 @@ def _aggregate_by_position(
 
     result = merged.rename(columns={COL_HORIZON: COL_CYCLE_POSITION}).drop(columns=[COL_BASIS])
 
-    # **비중첩 표본을 «양쪽» 다 낸다** (`src/verify_lab/CLAUDE.md` 「비중첩 표본 계약」).
+    # **비중첩 표본을 «양쪽» 다 낸다** (`.claude/rules/layer-measure.md` 「비중첩 표본 계약」).
     # 기준선은 달마다 진입해 9개월을 드는 롤링이라 이웃이 8/9 씩 겹치므로 표본 수만으로는
     # 단단함을 오독한다. 신호 쪽은 4년 간격이라 겹치지 않으며, **두 값이 같다는 것이
     # 「표본이 서로 독립인가」(측정의 원칙 5)에 대한 답**이다
