@@ -233,7 +233,7 @@ verify-lab은 **검증되지 않은 매매법이 통계적으로 의미가 있�
 
 **진입 순서는 [.claude/rules/session-bootstrap.md](.claude/rules/session-bootstrap.md) 가 정합니다**(매 세션 조건 없이 로드).
 
-- 진행 상태 · 인계 문서를 두지 않는 전역 규칙(「개인 프로젝트 공통」)을 이 저장소에서는 `tests/test_index.py` 가 집행합니다.
+- 진행 상태 문서를 따로 두지 않는 전역 규칙(「개인 프로젝트 공통」)을 이 저장소에서는 `tests/test_index.py` 가 걷어낸 문서의 경로로 집행합니다. 인계서를 포함한 작업 문서는 `docs/plan/` 에 둡니다(`.claude/rules/docs.md` 「작업 문서 — `docs/plan/`」).
 
 ---
 
@@ -259,7 +259,7 @@ verify-lab은 **검증되지 않은 매매법이 통계적으로 의미가 있�
 | `src/verify_lab/` | 패키지 — 계층은 [src/verify_lab/CLAUDE.md](src/verify_lab/CLAUDE.md), 계층별 계약은 `.claude/rules/layer-*.md`(색인은 그 문서 「계층 간 계약」) |
 | `scripts/` | CLI 스크립트 — [scripts/CLAUDE.md](scripts/CLAUDE.md) |
 | `tests/` | 테스트 — [tests/CLAUDE.md](tests/CLAUDE.md) |
-| `docs/` | `COMMANDS.md` · 등급 폴더(`검증/` · `매매/` · `조사/`) — 배치는 `.claude/rules/docs.md` |
+| `docs/` | `COMMANDS.md` · 등급 폴더(`검증/` · `매매/` · `조사/`) · 작업 문서(`plan/`) — 배치는 `.claude/rules/docs.md` |
 | `reference/` | 읽기 전용 참고 자료 — [reference/README.md](reference/README.md) |
 | `storage/` | quant-data 가 내보낸 시세 사본 · 실행 결과 · 판단용 차트 — git 동기화 범위는 `src/verify_lab/CLAUDE.md` 「데이터 저장 규칙」 |
 

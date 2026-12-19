@@ -4,7 +4,7 @@
 > 여기에 요약을 두면 원문과 두 벌이 되고 한쪽이 낡습니다.
 >
 > 진입 순서의 SoT 는 [../.claude/rules/session-bootstrap.md](../.claude/rules/session-bootstrap.md) 입니다.
-> `docs/`·`reference/` 에 파일을 더하거나 지우면 이 지도도 고칩니다 —
+> `docs/`·`reference/` 에 파일을 더하거나 지우면 이 지도도 고칩니다(작업 문서 `docs/plan/` 은 빼고) —
 > `tests/test_index.py` 가 링크 실재와 등록 누락을 양방향으로 검사합니다.
 
 ---
@@ -24,7 +24,7 @@
 | [../.claude/rules/layer-studies.md](../.claude/rules/layer-studies.md) | 이벤트 정의 · 실행 계층 · 이벤트가 없는 검증의 계약 | `src/verify_lab/studies/**` 를 Read 할 때 |
 | [../scripts/CLAUDE.md](../scripts/CLAUDE.md) | CLI 계층 책임 · 인자 정책 | `scripts/` 를 Read 할 때 |
 | [../tests/CLAUDE.md](../tests/CLAUDE.md) | 필수 테스트 · 허용오차 · 파일 격리 | `tests/` 를 Read 할 때 |
-| [../.claude/rules/docs.md](../.claude/rules/docs.md) | 살아있는 문서의 역할 · 시제 · 게이트 값을 적지 않는 규약 · 남길 자리 | `docs/**` 를 Read 할 때 |
+| [../.claude/rules/docs.md](../.claude/rules/docs.md) | 살아있는 문서의 역할 · 시제 · 게이트 값을 적지 않는 규약 · 남길 자리 · 작업 문서 `docs/plan/` | `docs/**` 를 Read 할 때 |
 | [../.claude/rules/research.md](../.claude/rules/research.md) | 결과 문서 형식 | `docs/{검증,매매,조사}/**` 를 Read 할 때 |
 | [../.claude/rules/trading.md](../.claude/rules/trading.md) | 매매 규칙 계층의 예외와 제약 · 요청 시 넣는 비용 값 | `docs/{검증,매매,조사}/**` · `src/verify_lab/{execution,studies}/**` 를 Read 할 때 |
 | [../.claude/rules/reference.md](../.claude/rules/reference.md) | reference 폴더 읽기 전용 | `reference/**` 를 Read 할 때 |
@@ -109,6 +109,7 @@ ECOS 프로브는 각 조사 문서의 「재현 방법」에 있습니다. pykr
 | [COMMANDS.md](COMMANDS.md) | 실행 명령어 |
 | [../README.md](../README.md) | 사람용 소개 |
 | [../reference/README.md](../reference/README.md) | 참고 원본(읽기 전용)의 파일별 용도 |
+| `docs/plan/` (작업이 있을 때만 생겨 링크하지 않음) | 작업 문서 — 인계서로 작업을 이어 갈 때 · 지난 작업의 결정 근거를 찾을 때 엽니다. 무엇이 들고 어떤 규칙이 걸리는지는 [../.claude/rules/docs.md](../.claude/rules/docs.md) 「작업 문서 — `docs/plan/`」 |
 
 reference 의 나머지 파일: [데이터처리_설계원칙.md](../reference/데이터처리_설계원칙.md) ·
 [test_examples/event_study_test_example.py](../reference/test_examples/event_study_test_example.py) ·

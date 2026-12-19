@@ -7,9 +7,9 @@ AI 모델이 없는 파일을 찾거나 있는 파일을 놓친다. 이 프로�
 검사하는 것:
 
 - INDEX에 적힌 경로가 실재하는가 (죽은 링크 차단)
-- 실재하는 문서가 INDEX에 등록됐는가 (누락 차단) · 진입에 필요한 핵심 문서가 링크됐는가
+- 실재하는 문서가 INDEX에 등록됐는가 (누락 차단 — 작업 문서 `docs/plan/` 은 빼고) · 진입에 필요한 핵심 문서가 링크됐는가
 - 세션 시작 규칙이 조건 없이 로드되는가 (진입 경로 보장)
-- 걷어낸 문서가 되살아나지 않았는가 (「앞으로의 계획」·개인 운용 상태 재유입 차단)
+- 걷어낸 문서가 되살아나지 않았는가 (저장소 전체의 「앞으로의 계획」·개인 운용 상태 재유입 차단)
 - 조사 등급 아래에 폴더가 없는가 (조사 문서는 한 장)
 - 규칙 문서(`.claude/rules/` 와 모든 `CLAUDE.md`)가 INDEX 에 등록됐는가
 - 경로 규칙의 `paths` 를 빠짐없이 읽을 수 있고, 글롭마다 저장소 파일을 무는가
@@ -36,6 +36,7 @@ REGISTRATION_EXEMPT = (
     "docs/INDEX.md",  # 자기 자신
     ".gitkeep",
 )
+WORK_DOCS_DIR = PROJECT_ROOT / "docs" / "plan"
 
 # INDEX 등록 대상 폴더
 REGISTERED_DIRS = ("docs", "reference")
@@ -48,7 +49,7 @@ BOOTSTRAP_RULE_PATH = PROJECT_ROOT / ".claude" / "rules" / "session-bootstrap.md
 SURVEY_DIR = PROJECT_ROOT / "docs" / "조사"
 
 # 저장소에서 걷어낸 문서.
-# 되살아나면 「앞으로의 계획」과 작업 일지가 다시 쌓이고, 근거가 두 벌이 된다.
+# 되살아나면 저장소 전체의 「앞으로의 계획」과 작업 일지가 다시 쌓이고, 근거가 두 벌이 된다.
 # 줄 끝 주석이 없는 항목은 이 두 줄이 사유다.
 REMOVED_DOCUMENTS = (
     "docs/ROADMAP.md",
@@ -87,6 +88,11 @@ def _linked_paths() -> list[Path]:
     return resolved
 
 
+def _registration_exempt(path: Path) -> bool:
+    relative = path.relative_to(PROJECT_ROOT).as_posix()
+    return path.is_relative_to(WORK_DOCS_DIR) or any(part in relative for part in REGISTRATION_EXEMPT)
+
+
 def _tracked_files() -> list[Path]:
     """INDEX에 등록돼야 하는 실제 파일 목록을 만든다."""
     tracked: list[Path] = []
@@ -94,8 +100,7 @@ def _tracked_files() -> list[Path]:
         for path in (PROJECT_ROOT / dir_name).rglob("*"):
             if not path.is_file():
                 continue
-            relative = path.relative_to(PROJECT_ROOT).as_posix()
-            if any(part in relative for part in REGISTRATION_EXEMPT):
+            if _registration_exempt(path):
                 continue
             tracked.append(path)
     return tracked
@@ -226,7 +231,7 @@ def test_index_links_resolve() -> None:
 
 def test_all_documents_registered() -> None:
     """
-    목적: docs/ 와 reference/ 의 모든 파일이 INDEX에 등록됨을 고정한다 (누락 차단).
+    목적: docs/ 와 reference/ 의 모든 파일이 INDEX에 등록됨을 고정한다 (누락 차단 — 작업 문서 `docs/plan/` 은 빼고).
 
     Given: 등록 의무 대상 폴더의 실제 파일 목록
     When: INDEX가 링크한 경로 집합과 대조한다
@@ -237,6 +242,21 @@ def test_all_documents_registered() -> None:
     assert not unregistered, "INDEX에 등록되지 않은 문서가 있습니다. docs/INDEX.md 에 추가하세요:\n" + "\n".join(
         f"  - {p.relative_to(PROJECT_ROOT)}" for p in sorted(unregistered)
     )
+
+
+@pytest.mark.parametrize(
+    ("relative", "exempt"),
+    [
+        ("docs/plan/20261219_작업/계획서.md", True),
+        ("docs/plan/20261219_작업/인계서.md", True),
+        ("docs/plan.md", False),
+        ("docs/planning.md", False),
+        ("docs/조사/plan/계획서.md", False),
+        ("reference/plan/계획서.md", False),
+    ],
+)
+def test_INDEX_등록_의무는_작업_문서_폴더_docs_plan_아래만_뺀다(relative: str, exempt: bool) -> None:
+    assert _registration_exempt(PROJECT_ROOT / relative) == exempt
 
 
 @pytest.mark.parametrize(
@@ -319,8 +339,9 @@ def test_removed_documents_stay_removed(removed: str) -> None:
     """
     목적: 걷어낸 문서가 되살아나지 않음을 고정한다.
 
-    이 저장소의 docs 는 「현재 상태와 분석 결과」만 담는다. 진행 일지와 앞으로의 계획,
-    개인 운용 상태는 다시 쌓이기 쉬우므로 경로 단위로 막는다.
+    이 저장소의 docs 는 「현재 상태와 분석 결과」를 담고, 작업마다의 작업 문서는 `docs/plan/` 에만 둔다.
+    저장소 전체를 두고 쓰던 진행 일지와 앞으로의 계획, 개인 운용 상태는 다시 쌓이기 쉬우므로
+    경로 단위로 막는다.
 
     Given: 재편에서 삭제한 문서 경로
     When: 파일 시스템에서 확인한다
