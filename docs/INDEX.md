@@ -79,6 +79,7 @@ ECOS 프로브는 각 조사 문서의 「재현 방법」에 있습니다. pykr
 지금 `src/verify_lab/common_constants.py` 에는 `SERIES_DIR` · `NAV_FILE_TEMPLATE` · `INDEX_FILE_TEMPLATE` 이 없고 두 시세 템플릿의 값은
 `{ticker}_raw.csv` · `{ticker}_adjusted.csv` 입니다 — 되살린 코드가 옛 이름(`{ticker}_max.csv` · `{ticker}_adjusted_max.csv` · 폴더 둘)을 쓰면 사본의 이름과
 한 폴더(`MARKET_DIR`)에 맞춥니다(옛 정의는 `git show c3a2641:src/verify_lab/common_constants.py`).
+uv 로 옮기기 전(2026-12-24 앞) 커밋의 `docs/COMMANDS.md` 에 적힌 명령은 `poetry run` 입니다 — 되살린 코드를 지금 저장소에서 돌릴 때는 `uv run` 으로 바꿔 돌립니다(그 커밋을 통째로 꺼낸 폴더에서는 Poetry 그대로이되 `env -u VIRTUAL_ENV` 를 붙입니다 — 빼면 셸에 켜진 이 저장소의 가상환경으로 돌아 이 저장소의 결과 폴더에 씁니다). 조사 문서에 적힌 `uv run` 명령도 그 폴더에서는 `env -u VIRTUAL_ENV poetry run` 으로 바꿔 돌립니다.
 
 ---
 

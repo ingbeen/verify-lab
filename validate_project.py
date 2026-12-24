@@ -6,11 +6,11 @@
 AI가 실행하고 로그를 읽어 문제를 수정할 수 있도록 명확한 출력을 제공합니다.
 
 사용법:
-    poetry run python validate_project.py                # 전체 실행 (Ruff + PyRight + Pytest + 사본 대조)
-    poetry run python validate_project.py --only-lint    # Ruff만 실행
-    poetry run python validate_project.py --only-pyright # PyRight만 실행
-    poetry run python validate_project.py --only-tests   # Pytest만 실행
-    poetry run python validate_project.py --cov          # Pytest + 커버리지만 실행
+    uv run python validate_project.py                # 전체 실행 (Ruff + PyRight + Pytest + 사본 대조)
+    uv run python validate_project.py --only-lint    # Ruff만 실행
+    uv run python validate_project.py --only-pyright # PyRight만 실행
+    uv run python validate_project.py --only-tests   # Pytest만 실행
+    uv run python validate_project.py --cov          # Pytest + 커버리지만 실행
 """
 
 import argparse
@@ -82,7 +82,7 @@ def run_ruff() -> tuple[bool, int | None]:
         tuple[bool, int | None]: (성공 여부, 오류 개수). 개수를 파싱하지 못했으면 None
     """
     result = subprocess.run(
-        ["poetry", "run", "ruff", "check", "."],
+        ["uv", "run", "ruff", "check", "."],
         capture_output=True,
         text=True,
     )
@@ -115,7 +115,7 @@ def run_pyright() -> tuple[bool, int | None]:
         tuple[bool, int | None]: (성공 여부, 오류 개수). 개수를 파싱하지 못했으면 None
     """
     result = subprocess.run(
-        ["poetry", "run", "pyright"],
+        ["uv", "run", "pyright"],
         capture_output=True,
         text=True,
     )
@@ -162,7 +162,7 @@ def run_pytest(with_coverage: bool = False) -> tuple[bool, int | None, int | Non
     """
     if with_coverage:
         cmd = [
-            "poetry",
+            "uv",
             "run",
             "pytest",
             "--cov=src/verify_lab",
@@ -171,7 +171,7 @@ def run_pytest(with_coverage: bool = False) -> tuple[bool, int | None, int | Non
             "-v",
         ]
     else:
-        cmd = ["poetry", "run", "pytest", "tests/", "-v"]
+        cmd = ["uv", "run", "pytest", "tests/", "-v"]
 
     result = subprocess.run(
         cmd,
@@ -242,11 +242,11 @@ def parse_args() -> argparse.Namespace:
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 사용 예시:
-  poetry run python validate_project.py                # 전체 실행 (Ruff + PyRight + Pytest + 사본 대조)
-  poetry run python validate_project.py --only-lint    # Ruff만 실행
-  poetry run python validate_project.py --only-pyright # PyRight만 실행
-  poetry run python validate_project.py --only-tests   # Pytest만 실행
-  poetry run python validate_project.py --cov          # Pytest + 커버리지만 실행
+  uv run python validate_project.py                # 전체 실행 (Ruff + PyRight + Pytest + 사본 대조)
+  uv run python validate_project.py --only-lint    # Ruff만 실행
+  uv run python validate_project.py --only-pyright # PyRight만 실행
+  uv run python validate_project.py --only-tests   # Pytest만 실행
+  uv run python validate_project.py --cov          # Pytest + 커버리지만 실행
 
 참고:
   --only-* 옵션들은 상호 배타적입니다. 하나만 선택할 수 있습니다.

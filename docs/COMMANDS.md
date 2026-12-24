@@ -13,18 +13,14 @@
 ## 품질 검증
 
 ```bash
-poetry run python validate_project.py                # Ruff + PyRight + Pytest + 사본 대조. 통과 기준은 failed=0 skipped=0 · 사본 어긋남 0
-poetry run python validate_project.py --only-tests   # --only-lint · --only-pyright 도 같은 모양
-poetry run python validate_project.py --cov          # 커버리지 포함
-poetry run black .                                   # 포맷 적용 (작업을 마칠 때 — 품질 검증 전에)
+uv run python validate_project.py                # Ruff + PyRight + Pytest + 사본 대조. 통과 기준은 failed=0 skipped=0 · 사본 어긋남 0
+uv run python validate_project.py --only-tests   # --only-lint · --only-pyright 도 같은 모양
+uv run python validate_project.py --cov          # 커버리지 포함
+uv run black .                                   # 포맷 적용 (작업을 마칠 때 — 품질 검증 전에)
 ```
 
 > **`passed` 수는 기준이 아닙니다** — 코드를 지우면 테스트도 함께 줄어듭니다. 판단이 필요하면 직전 실행과 비교하고,
 > 지운 코드 없이 줄었을 때가 신호입니다.
->
-> **세 항목이 모두 실패하고 `Command not found` 가 보이면** 코드가 아니라 실행 환경입니다. 셸에 남은 `VIRTUAL_ENV` 를
-> Poetry 가 프로젝트 `.venv` 보다 우선한 것이고(그 환경에는 개발 의존성이 없다 — `poetry env info --path` 로 확인),
-> `env -u VIRTUAL_ENV` 를 붙여 다시 돌면 됩니다.
 
 ---
 
@@ -47,19 +43,19 @@ poetry run black .                                   # 포맷 적용 (작업을 
 ### 중간선거_사이클
 
 ```bash
-poetry run python scripts/run_midterm_cycle.py                              # 전 대상 (기본값)
-poetry run python scripts/run_midterm_cycle.py --ticker SPY --ticker GSPC   # 대상을 좁힌다 (여러 번 줄 수 있다)
-poetry run python scripts/run_midterm_cycle.py --repeats 5000 --seed 42     # 무작위 뽑기 대조의 반복 수·시드
-poetry run python scripts/run_midterm_cycle.py --stop-grid                  # 손절선 격자 전부 (기본은 확정 무손절 한 종)
+uv run python scripts/run_midterm_cycle.py                              # 전 대상 (기본값)
+uv run python scripts/run_midterm_cycle.py --ticker SPY --ticker GSPC   # 대상을 좁힌다 (여러 번 줄 수 있다)
+uv run python scripts/run_midterm_cycle.py --repeats 5000 --seed 42     # 무작위 뽑기 대조의 반복 수·시드
+uv run python scripts/run_midterm_cycle.py --stop-grid                  # 손절선 격자 전부 (기본은 확정 무손절 한 종)
 ```
 
 ### 반감기_사이클
 
 ```bash
-poetry run python scripts/run_halving_cycle.py                              # 1단계 반감기 경과 격자 · 2단계 지표 신호 열넷 · 3단계 달력 + MVRV 혼합 분할 격자 · 달력 매달 분할 측정과 그 손절(무손절 · 저점 이탈) + 3단계 체결 — 진입 × 청산 일시 격자(무손절)와 확정 규칙(월말 분할 · 무손절 · 저점 이탈) (기본값). 원시 파일만 읽는다
-poetry run python scripts/run_halving_cycle.py --repeats 5000 --seed 42     # 무작위 뽑기 대조의 반복 수·시드 (표본이 하한 이상인 칸에만 검정이 붙는다 — 1단계 격자는 전 칸 미만)
-poetry run python scripts/chart_halving_cycle.py                            # 판단용 차트 HTML 한 장을 만들어 브라우저로 연다 — 측정을 다시 돌리고, 산출물 폴더는 쓰지 않는다
-BROWSER=true poetry run python scripts/chart_halving_cycle.py               # 같은 차트를 브라우저를 열지 않고 만든다 (헤드리스 캡처 확인용)
+uv run python scripts/run_halving_cycle.py                              # 1단계 반감기 경과 격자 · 2단계 지표 신호 열넷 · 3단계 달력 + MVRV 혼합 분할 격자 · 달력 매달 분할 측정과 그 손절(무손절 · 저점 이탈) + 3단계 체결 — 진입 × 청산 일시 격자(무손절)와 확정 규칙(월말 분할 · 무손절 · 저점 이탈) (기본값). 원시 파일만 읽는다
+uv run python scripts/run_halving_cycle.py --repeats 5000 --seed 42     # 무작위 뽑기 대조의 반복 수·시드 (표본이 하한 이상인 칸에만 검정이 붙는다 — 1단계 격자는 전 칸 미만)
+uv run python scripts/chart_halving_cycle.py                            # 판단용 차트 HTML 한 장을 만들어 브라우저로 연다 — 측정을 다시 돌리고, 산출물 폴더는 쓰지 않는다
+BROWSER=true uv run python scripts/chart_halving_cycle.py               # 같은 차트를 브라우저를 열지 않고 만든다 (헤드리스 캡처 확인용)
 ```
 
 선행 조건은 「데이터 받기」로 받은 사본 넷(`BTCUSD_raw.csv` · Coin Metrics 셋)이다.
@@ -83,7 +79,7 @@ BROWSER=true poetry run python scripts/chart_halving_cycle.py               # �
 ```bash
 (
   set -e
-  poetry run python scripts/run_midterm_cycle.py
-  poetry run python scripts/run_halving_cycle.py
+  uv run python scripts/run_midterm_cycle.py
+  uv run python scripts/run_halving_cycle.py
 )
 ```
