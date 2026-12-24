@@ -10,6 +10,7 @@
 import ast
 import importlib.util
 import json
+import subprocess
 import sys
 from collections.abc import Callable
 from pathlib import Path
@@ -299,10 +300,15 @@ def _record_step(calls: list[str], name: str, result: tuple[object, ...]) -> Cal
 
 
 def _run_main_with_fake_steps(
-    monkeypatch: pytest.MonkeyPatch, argv: list[str], *, copies: tuple[bool, int | None]
+    monkeypatch: pytest.MonkeyPatch,
+    argv: list[str],
+    *,
+    copies: tuple[bool, int | None],
+    formatted: tuple[bool, int | None] = (True, 0),
 ) -> tuple[int, list[str]]:
     calls: list[str] = []
     monkeypatch.setattr(validate_project, "run_ruff", _record_step(calls, "ruff", (True, 0)))
+    monkeypatch.setattr(validate_project, "run_ruff_format", _record_step(calls, "format", formatted))
     monkeypatch.setattr(validate_project, "run_pyright", _record_step(calls, "pyright", (True, 0)))
     monkeypatch.setattr(validate_project, "run_pytest", _record_step(calls, "pytest", (True, 1, 0, 0, 0)))
     monkeypatch.setattr(validate_project, "run_copy_check", _record_step(calls, "copies", copies))
@@ -316,8 +322,8 @@ def _run_main_with_fake_steps(
 @pytest.mark.parametrize(
     ("argv", "expected"),
     [
-        ([], ["ruff", "pyright", "pytest", "copies"]),
-        (["--only-lint"], ["ruff"]),
+        ([], ["ruff", "format", "pyright", "pytest", "copies"]),
+        (["--only-lint"], ["ruff", "format"]),
         (["--only-pyright"], ["pyright"]),
         (["--only-tests"], ["pytest"]),
         (["--cov"], ["pytest"]),
@@ -335,6 +341,46 @@ def test_failed_copy_check_fails_the_full_run(monkeypatch: pytest.MonkeyPatch) -
     exit_code, _ = _run_main_with_fake_steps(monkeypatch, [], copies=(False, 1))
 
     assert exit_code == 1
+
+
+def test_failed_format_check_fails_the_lint_only_run(monkeypatch: pytest.MonkeyPatch) -> None:
+    exit_code, _ = _run_main_with_fake_steps(monkeypatch, ["--only-lint"], copies=(True, 0), formatted=(False, 1))
+
+    assert exit_code == 1
+
+
+@pytest.mark.parametrize(
+    ("returncode", "stdout", "expected"),
+    [
+        (0, "94 files already formatted\n", (True, 0)),
+        (1, "1 file would be reformatted, 93 files already formatted\n", (False, 1)),
+        (1, "26 files would be reformatted, 68 files already formatted\n", (False, 26)),
+        (1, '7 +     "3 files would be reformatted"\n1 file would be reformatted\n', (False, 1)),
+        (1, "요약 줄이 없는 출력\n", (False, None)),
+        (2, "1 file would be reformatted\n", (False, None)),
+    ],
+)
+def test_format_check_counts_files_only_when_every_file_was_checked(
+    monkeypatch: pytest.MonkeyPatch, returncode: int, stdout: str, expected: tuple[bool, int | None]
+) -> None:
+    finished = subprocess.CompletedProcess[str](args=[], returncode=returncode, stdout=stdout, stderr="")
+    monkeypatch.setattr(validate_project.subprocess, "run", lambda *_args, **_kwargs: finished)
+
+    assert validate_project.run_ruff_format() == expected
+
+
+def test_format_check_never_rewrites_files(monkeypatch: pytest.MonkeyPatch) -> None:
+    commands: list[list[str]] = []
+
+    def fake_run(command: list[str], **_kwargs: object) -> subprocess.CompletedProcess[str]:
+        commands.append(command)
+        return subprocess.CompletedProcess(args=command, returncode=0, stdout="", stderr="")
+
+    monkeypatch.setattr(validate_project.subprocess, "run", fake_run)
+
+    validate_project.run_ruff_format()
+
+    assert "--check" in commands[0]
 
 
 def test_script_does_not_import_the_package_at_the_top() -> None:

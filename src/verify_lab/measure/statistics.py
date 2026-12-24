@@ -473,9 +473,8 @@ def summarize(frame: pd.DataFrame) -> pd.DataFrame:
 
     if usable.empty:
         summary = counts.assign(
-            **{
-                column: np.nan
-                for column in (
+            **dict.fromkeys(
+                (
                     COL_MEAN,
                     COL_MEDIAN,
                     COL_WIN_RATE,
@@ -485,8 +484,9 @@ def summarize(frame: pd.DataFrame) -> pd.DataFrame:
                     COL_STD,
                     COL_POSITIVE_MEAN,
                     COL_NEGATIVE_MEAN,
-                )
-            }
+                ),
+                np.nan,
+            )
         )
         for column in (COL_SAMPLE_COUNT, COL_POSITIVE_COUNT, COL_NEGATIVE_COUNT):
             summary[column] = 0

@@ -31,7 +31,7 @@
 
 ## 기술 스택
 
-Python 3.12 · pandas · uv · PyRight(strict) · Ruff · Black · pytest
+Python 3.12 · pandas · uv · PyRight(strict) · Ruff(린트 · 포맷) · pytest
 
 ## 관련 문서
 

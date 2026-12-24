@@ -7,7 +7,7 @@ AI가 실행하고 로그를 읽어 문제를 수정할 수 있도록 명확한 
 
 사용법:
     uv run python validate_project.py                # 전체 실행 (Ruff + PyRight + Pytest + 사본 대조)
-    uv run python validate_project.py --only-lint    # Ruff만 실행
+    uv run python validate_project.py --only-lint    # Ruff만 실행 (린트 + 포맷 체크)
     uv run python validate_project.py --only-pyright # PyRight만 실행
     uv run python validate_project.py --only-tests   # Pytest만 실행
     uv run python validate_project.py --cov          # Pytest + 커버리지만 실행
@@ -31,6 +31,8 @@ UNKNOWN_COUNT_DISPLAY = "개수 미상"
 
 # Ruff 요약 줄 — `Found 3 errors.` / `Found 1 error.`
 RUFF_SUMMARY_PATTERN = re.compile(r"\bFound (\d+) errors?\b")
+
+RUFF_FORMAT_SUMMARY_PATTERN = re.compile(r"^(\d+) files? would be reformatted\b", re.MULTILINE)
 
 # PyRight 요약 줄 — `3 errors, 1 warning, 0 informations`.
 #
@@ -105,6 +107,29 @@ def run_ruff() -> tuple[bool, int | None]:
 
     print(f"[FAIL] Ruff 체크 실패 (오류/경고: {format_count(error_count)}개)")
     return False, error_count
+
+
+def run_ruff_format() -> tuple[bool, int | None]:
+    result = subprocess.run(
+        ["uv", "run", "ruff", "format", "--check", "."],
+        capture_output=True,
+        text=True,
+    )
+
+    if result.stdout:
+        print(result.stdout)
+    if result.stderr:
+        print(result.stderr, file=sys.stderr)
+
+    if result.returncode == 0:
+        print("[OK] 포맷 체크 통과")
+        return True, 0
+
+    matched = RUFF_FORMAT_SUMMARY_PATTERN.search(result.stdout) if result.returncode == 1 else None
+    file_count = int(matched.group(1)) if matched else None
+
+    print(f"[FAIL] 포맷 체크 실패 (어긋난 파일: {format_count(file_count)}개) — `uv run ruff format .` 으로 고치세요")
+    return False, file_count
 
 
 def run_pyright() -> tuple[bool, int | None]:
@@ -246,7 +271,7 @@ def parse_args() -> argparse.Namespace:
         epilog="""
 사용 예시:
   uv run python validate_project.py                # 전체 실행 (Ruff + PyRight + Pytest + 사본 대조)
-  uv run python validate_project.py --only-lint    # Ruff만 실행
+  uv run python validate_project.py --only-lint    # Ruff만 실행 (린트 + 포맷 체크)
   uv run python validate_project.py --only-pyright # PyRight만 실행
   uv run python validate_project.py --only-tests   # Pytest만 실행
   uv run python validate_project.py --cov          # Pytest + 커버리지만 실행
@@ -261,7 +286,7 @@ def parse_args() -> argparse.Namespace:
     only_group.add_argument(
         "--only-lint",
         action="store_true",
-        help="Ruff 린트 체크만 실행",
+        help="Ruff 린트 · 포맷 체크만 실행",
     )
     only_group.add_argument(
         "--only-pyright",
@@ -333,6 +358,11 @@ def main() -> int:
         ruff_success, ruff_errors = run_ruff()
         results["ruff"] = (ruff_success, ruff_errors)
 
+        print_section(f"{section_num}. Ruff 포맷 체크")
+        section_num += 1
+        format_success, format_files = run_ruff_format()
+        results["format"] = (format_success, format_files)
+
     if should_run_pyright:
         print_section(f"{section_num}. PyRight 타입 체크")
         section_num += 1
@@ -364,6 +394,15 @@ def main() -> int:
         has_unknown |= ruff_errors is None
         all_success &= ruff_success
         print(f"Ruff:    {'[OK] 통과' if ruff_success else f'[FAIL] 실패 (오류/경고: {format_count(ruff_errors)}개)'}")
+
+    if "format" in results:
+        format_success, format_files = results["format"]
+        total_errors += format_files or 0
+        has_unknown |= format_files is None
+        all_success &= format_success
+        print(
+            f"Format:  {'[OK] 통과' if format_success else f'[FAIL] 실패 (어긋난 파일: {format_count(format_files)}개)'}"
+        )
 
     if "pyright" in results:
         pyright_success, pyright_errors = results["pyright"]

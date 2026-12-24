@@ -172,7 +172,7 @@ def _market() -> pd.DataFrame:
         frame.loc[position, [COL_OPEN, COL_HIGH, COL_LOW, COL_CLOSE]] = previous
         frame.loc[position, COL_VOLUME] = 0.0
 
-    return frame.round({column: PRICE_DECIMALS for column in (COL_OPEN, COL_HIGH, COL_LOW, COL_CLOSE)})
+    return frame.round(dict.fromkeys((COL_OPEN, COL_HIGH, COL_LOW, COL_CLOSE), PRICE_DECIMALS))
 
 
 def _reference(market: pd.DataFrame) -> pd.DataFrame:

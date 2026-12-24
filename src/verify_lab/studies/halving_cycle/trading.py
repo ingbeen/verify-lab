@@ -30,7 +30,7 @@
 
 from collections import Counter
 from dataclasses import dataclass, field
-from typing import Any, Final, TypeVar
+from typing import Any, Final
 
 import pandas as pd
 
@@ -94,8 +94,6 @@ from verify_lab.studies.halving_cycle.split_rule import StopOutcome, calendar_sp
 from verify_lab.utils.logger import get_logger
 
 logger = get_logger(__name__)
-
-_T = TypeVar("_T")
 
 # `summary.json` 의 `rule` 안 — 무엇을 어떤 규칙으로 돌렸나.
 # **최상위 키와 비용 표기는 `execution/run_summary.py` 가 소유한다**
@@ -330,7 +328,7 @@ def _run_cell(
         )
 
 
-def _finished(value: _T | None, name: str, outcome: StopOutcome) -> _T:
+def _finished[T](value: T | None, name: str, outcome: StopOutcome) -> T:
     """끝난 포지션의 값을 꺼낸다 — 끝났는데 값이 비었으면 성적 산식이 깨진 것이다.
 
     Args:

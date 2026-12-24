@@ -10,8 +10,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "black>=23.0.0,<24",
-    "ruff>=0.8.0,<0.9",
+    "ruff>=0.17.8,<0.18",
     "pandas-stubs>=2.0.0,<3",
     "pytest>=9.0.2,<10",
     "pytest-cov>=7.0.0,<8",
@@ -30,15 +29,10 @@ python-preference = "only-managed"
 [tool.uv.build-backend]
 namespace = true
 
-[tool.black]
-line-length = 120
-target-version = ['py312']
-extend-exclude = "^/reference/"
-
 [tool.ruff]
 line-length = 120
 target-version = "py312"
-extend-exclude = ["reference"]
+extend-exclude = ["reference", "*.md"]
 
 [tool.ruff.lint]
 select = [
@@ -51,7 +45,7 @@ select = [
     "UP", # pyupgrade
 ]
 ignore = [
-    "E501",  # line too long은 Black 스타일 존중
+    "E501",  # line too long은 포맷터가 맡는다
 ]
 
 [tool.ruff.lint.isort]
