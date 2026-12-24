@@ -223,7 +223,10 @@ def run_copy_check(results_dir: Path | None = None, manifest_path: Path | None =
 
     mismatches = check.mismatches
     if not mismatches:
-        print(f"[OK] 결과 요약 {check.summaries}개의 데이터셋 기록 {check.records}개가 받은 사본의 파일 · 기간 · 행 수와 맞습니다" " — 값은 대조하지 않습니다")
+        print(
+            f"[OK] 결과 요약 {check.summaries}개의 데이터셋 기록 {check.records}개가 받은 사본의 파일 · 기간 · 행 수와 맞습니다"
+            " — 값은 대조하지 않습니다"
+        )
         return True, 0
 
     for mismatch in mismatches:

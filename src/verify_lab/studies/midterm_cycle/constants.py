@@ -270,7 +270,9 @@ class PriceLadder:
         if self.step_rate <= 0:
             raise ValueError(f"단계 간격은 양수여야 합니다: {self.step_rate}")
         if 1.0 - (self.tranches - 1) * self.step_rate <= 0:
-            raise ValueError(f"가장 깊은 단계가 0 이하라 영원히 닿지 않습니다: 간격 {self.step_rate}, 몫 {self.tranches}")
+            raise ValueError(
+                f"가장 깊은 단계가 0 이하라 영원히 닿지 않습니다: 간격 {self.step_rate}, 몫 {self.tranches}"
+            )
 
     @property
     def level_rates(self) -> tuple[float, ...]:
@@ -335,10 +337,14 @@ class SplitMethod:
         """
         conditional = isinstance(self.trigger, PriceLadder | IndicatorCross)
         if not conditional and self.fallbacks != (FALLBACK_NONE,):
-            raise ValueError(f"{self.label}: 미체결이 생기지 않는 방식의 미체결 처리는 「{FALLBACK_NONE}」 하나입니다: {self.fallbacks}")
+            raise ValueError(
+                f"{self.label}: 미체결이 생기지 않는 방식의 미체결 처리는 「{FALLBACK_NONE}」 하나입니다: {self.fallbacks}"
+            )
         allowed = {FALLBACK_BUY_AT_Q4_END, FALLBACK_KEEP_CASH}
         if conditional and (not self.fallbacks or not set(self.fallbacks) <= allowed):
-            raise ValueError(f"{self.label}: 조건부 방식의 미체결 처리는 {sorted(allowed)} 안에서 골라야 합니다: {self.fallbacks}")
+            raise ValueError(
+                f"{self.label}: 조건부 방식의 미체결 처리는 {sorted(allowed)} 안에서 골라야 합니다: {self.fallbacks}"
+            )
 
     @property
     def tranches(self) -> int:

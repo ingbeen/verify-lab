@@ -418,7 +418,9 @@ def tranche_deadlines(
         raise ValueError(f"회차 수와 기한 간격은 1 이상이어야 합니다: {tranches} · {step_months}")
     first = last_deadline - step_months * (tranches - 1)
     if first < 0:
-        raise ValueError(f"첫 회차 기한이 기준 반감기 앞입니다: 마지막 {last_deadline}개월 · {tranches}회 · {step_months}개월 간격")
+        raise ValueError(
+            f"첫 회차 기한이 기준 반감기 앞입니다: 마지막 {last_deadline}개월 · {tranches}회 · {step_months}개월 간격"
+        )
 
     days = [anchor_day + pd.DateOffset(months=first + step_months * tranche) for tranche in range(tranches)]
     if month_end:
@@ -599,7 +601,9 @@ def position_result(
     sell_days = [fill.fill_day for fill in sell_fills or () if fill.fill_day is not None]
     buy_done = len(buy_days) == len(buy_fills)
     if sell_days and (not buy_done or min(sell_days) <= max(buy_days)):
-        raise RuntimeError(f"내부 불변조건 위반: 매도 회차가 매수가 끝나기 전에 있습니다 — 매수 {buy_days} · 매도 {sell_days}")
+        raise RuntimeError(
+            f"내부 불변조건 위반: 매도 회차가 매수가 끝나기 전에 있습니다 — 매수 {buy_days} · 매도 {sell_days}"
+        )
 
     if not buy_done:
         reason = REASON_POSITION_BUYING
@@ -614,7 +618,8 @@ def position_result(
     stop_days = {fill.fill_day for fill in sell_fills or () if fill.fill_price is not None}
     if stop_prices and (reason != REASON_NONE or stop_days != {max(sell_days)}):
         raise RuntimeError(
-            f"내부 불변조건 위반: 체결가를 든 매도 회차는 포지션이 끝나는 날에만 옵니다 — 사유 {reason} · 그 회차 {stop_days} · " f"매도 {sell_days}"
+            f"내부 불변조건 위반: 체결가를 든 매도 회차는 포지션이 끝나는 날에만 옵니다 — 사유 {reason} · 그 회차 {stop_days} · "
+            f"매도 {sell_days}"
         )
 
     buy_prices = _fill_prices(dates, closes, buy_fills, label="매수 체결일")
@@ -1113,9 +1118,13 @@ def _low_break(
     lows = pd.Series(frame[COL_LOW].to_numpy(dtype=float), index=days)
     window_end = halving_day + pd.DateOffset(months=peak_window_months)
     if last_buy_day < window_end:
-        raise RuntimeError(f"내부 불변조건 위반: 마지막 매수일({last_buy_day.date()})이 고점 창(반감기 뒤 {peak_window_months}개월) 안입니다")
+        raise RuntimeError(
+            f"내부 불변조건 위반: 마지막 매수일({last_buy_day.date()})이 고점 창(반감기 뒤 {peak_window_months}개월) 안입니다"
+        )
     if halving_day not in days:
-        raise ValueError(f"반감기일({halving_day.date()})의 종가가 시세에 없습니다 — 손절선의 사이클 고점을 찾을 수 없습니다")
+        raise ValueError(
+            f"반감기일({halving_day.date()})의 종가가 시세에 없습니다 — 손절선의 사이클 고점을 찾을 수 없습니다"
+        )
 
     window = closes[(days >= halving_day) & (days < window_end)]
     peak_day = pd.Timestamp(window.idxmax())
@@ -1389,7 +1398,9 @@ def calendar_split_grid(
         raise ValueError(f"사이클 고점을 찾는 고점 창은 1개월 이상이어야 합니다: {peak_window_months}")
     early = [split.name for split in splits if split.buy_last_deadline < peak_window_months]
     if early:
-        raise ValueError(f"달력 분할 폭의 마지막 매수가 고점 창({peak_window_months}개월)보다 먼저 끝납니다 — 손절선을 정할 수 없습니다: {early}")
+        raise ValueError(
+            f"달력 분할 폭의 마지막 매수가 고점 창({peak_window_months}개월)보다 먼저 끝납니다 — 손절선을 정할 수 없습니다: {early}"
+        )
 
     trading_days = _require_increasing(pd.Index(frame[COL_DATE]), "시세")
     closes = pd.Series(frame[COL_CLOSE].to_numpy(dtype=float), index=trading_days)

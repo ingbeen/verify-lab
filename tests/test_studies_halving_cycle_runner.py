@@ -1002,7 +1002,9 @@ class TestSplitTables:
 
         # Then
         assert {"매수 · 매도", "회차", "회차 체결일", "계기", "체결 전날 MVRV"} <= set(tables["split_fills"].columns)
-        assert {"매수 문턱", "매도 문턱", "평균 매수가", "평균 단가 대비 최악(%)"} <= set(tables["split_positions"].columns)
+        assert {"매수 문턱", "매도 문턱", "평균 매수가", "평균 단가 대비 최악(%)"} <= set(
+            tables["split_positions"].columns
+        )
         for halving in HALVINGS:
             assert f"{halving.label} 수익률(%)" in tables["split_combinations"].columns
             assert f"{halving.label} 평균 단가 대비 최악(%)" in tables["split_combinations"].columns
@@ -1153,9 +1155,18 @@ class TestCalendarSplitTables:
         tables = display_tables(outputs)
 
         # Then
-        assert {"분할 폭", "매수 · 매도", "회차", "회차 기한", "회차 체결일", "회차 종가"} <= set(tables["calendar_split_fills"].columns)
+        assert {"분할 폭", "매수 · 매도", "회차", "회차 기한", "회차 체결일", "회차 종가"} <= set(
+            tables["calendar_split_fills"].columns
+        )
         positions = tables["calendar_split_positions"]
-        assert {"분할 폭", "매수 회차 수", "매도 회차 수", "매수 첫 기한(개월)", "매도 첫 기한(개월)", "평균 매수가"} <= set(positions.columns)
+        assert {
+            "분할 폭",
+            "매수 회차 수",
+            "매도 회차 수",
+            "매수 첫 기한(개월)",
+            "매도 첫 기한(개월)",
+            "평균 매수가",
+        } <= set(positions.columns)
         prices = positions["평균 매수가"].dropna().to_numpy(dtype=float)
         np.testing.assert_allclose(prices, np.round(prices, PRICE_DECIMALS), atol=0.0)
         expected = (outputs.calendar_split_positions[COL_POSITION_RETURN] * 100.0).round(2)
@@ -1186,7 +1197,9 @@ class TestGridBaseline:
         assert (table[COL_HOLD_MONTHS] == table[COL_EXIT_MONTHS] - table[COL_ENTRY_MONTHS]).all()
         assert sorted(set(table[COL_HOLD_MONTHS])) == list(range(3, 46, 3)) == list(GRID_BASELINE_HOLD_MONTHS)
 
-    def test_신호는_직접_센_진입_수이고_표본과_제외의_합이다(self, outputs: StudyOutputs, synthetic_dataset: Dataset) -> None:
+    def test_신호는_직접_센_진입_수이고_표본과_제외의_합이다(
+        self, outputs: StudyOutputs, synthetic_dataset: Dataset
+    ) -> None:
         """
         목적: 청산 시점 전에 다음 반감기가 오거나 데이터가 끝난 진입이 제외로 세어지고 사라지지 않음을 고정한다 (표본 보존).
 
@@ -1206,7 +1219,9 @@ class TestGridBaseline:
         assert (table[COL_SIGNAL_COUNT] == table[COL_SAMPLE_COUNT] + table[COL_EXCLUDED_COUNT]).all()
         assert table[COL_EXCLUDED_COUNT].sum() > 0
 
-    def test_칸의_평균과_오른_비율은_청산_종가_나누기_진입_종가다(self, outputs: StudyOutputs, synthetic_dataset: Dataset) -> None:
+    def test_칸의_평균과_오른_비율은_청산_종가_나누기_진입_종가다(
+        self, outputs: StudyOutputs, synthetic_dataset: Dataset
+    ) -> None:
         """
         목적: 칸 값이 반감기일 + 달력월 날의 종가 비율임을 고정한다 — 3단계 일정을 측정 수익률 함수에 처음 넘긴다 (산식 고정).
 
@@ -1247,7 +1262,9 @@ class TestGridBaseline:
             for column in columns:
                 assert row[column] == pytest.approx(stage_one.loc[row[COL_HOLD_MONTHS], column], abs=1e-12)
 
-    def test_가장_긴_보유의_기준선_표본은_청산일이_데이터_안인_날_수다(self, outputs: StudyOutputs, synthetic_dataset: Dataset) -> None:
+    def test_가장_긴_보유의_기준선_표본은_청산일이_데이터_안인_날_수다(
+        self, outputs: StudyOutputs, synthetic_dataset: Dataset
+    ) -> None:
         """
         목적: 1단계에 없던 긴 보유의 기준선이 첫 반감기부터 매일 진입해 청산일이 데이터 안인 날만 셈을 고정한다.
 
@@ -1327,7 +1344,9 @@ class TestGridBaseline:
         assert longest[f"{COL_MEAN}{BASELINE_SUFFIX}"].isna().all()
 
     @pytest.mark.parametrize(("month", "day"), [(7, 31), (5, 30), (11, 29)])
-    def test_진입일에_보유_개월을_더한_날이_청산일과_다르면_멈춘다(self, monkeypatch: pytest.MonkeyPatch, month: int, day: int) -> None:
+    def test_진입일에_보유_개월을_더한_날이_청산일과_다르면_멈춘다(
+        self, monkeypatch: pytest.MonkeyPatch, month: int, day: int
+    ) -> None:
         """
         목적: 칸의 보유를 (청산 − 진입) 개월로 두는 전제가 깨지면 기준선을 다른 보유로 조용히 재지 않고 멈춤을 고정한다.
         **31일만이 아니다** — 29 · 30일도 2월을 지나는 진입이 말일로 당겨져 깨진다. 날짜 하나만 두면 가드를 「31일인가」

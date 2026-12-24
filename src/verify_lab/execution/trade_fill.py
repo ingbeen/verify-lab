@@ -100,7 +100,9 @@ def resolve_positions(trading_days: pd.DatetimeIndex, dates: pd.DatetimeIndex, *
     # 빈 배열에서 `min()` 은 예외를 내므로 길이를 먼저 본다. 진입이 하나도 없는 달은 정상이다
     if len(positions) and positions.min() < 0:
         missing = dates[positions < 0]
-        raise RuntimeError(f"내부 불변조건 위반: {label}이 거래일 목록에 없습니다: {[day.date().isoformat() for day in missing]}")
+        raise RuntimeError(
+            f"내부 불변조건 위반: {label}이 거래일 목록에 없습니다: {[day.date().isoformat() for day in missing]}"
+        )
 
     return positions
 
@@ -388,7 +390,9 @@ def simulate_scheduled_trade(
     # 손절 경로는 시가·고가·저가를 읽으므로 시세 스키마에서만 성립한다. 조용히 종가로 재면
     # 장중에 밀린 손실을 못 보고 실제보다 손절이 덜 걸려 성적이 좋아진다
     if price_column != COL_CLOSE:
-        raise ValueError(f"장중 손절은 시세 스키마에서만 잴 수 있습니다 (고가·저가가 필요합니다): 가격 컬럼 {price_column}")
+        raise ValueError(
+            f"장중 손절은 시세 스키마에서만 잴 수 있습니다 (고가·저가가 필요합니다): 가격 컬럼 {price_column}"
+        )
 
     result = simulate_signal(
         frame,
@@ -399,7 +403,9 @@ def simulate_scheduled_trade(
         take_profit=False,
     )
     if result is None:
-        raise RuntimeError(f"내부 불변조건 위반: 청산 위치를 검사했는데 체결이 비었습니다 - 진입 {entry_position}, 청산 {exit_position}")
+        raise RuntimeError(
+            f"내부 불변조건 위반: 청산 위치를 검사했는데 체결이 비었습니다 - 진입 {entry_position}, 청산 {exit_position}"
+        )
 
     return result
 
@@ -454,7 +460,9 @@ def _scheduled_exit(
     # 0 이면 예외 없이 `-100%` 짜리 체결이 만들어져 합계·평균·최악에 그대로 섞인다
     for label, price in (("진입가", entry_price), ("청산가", exit_price)):
         if price <= 0:
-            raise ValueError(f"{label}가 0 이하입니다: {price} (컬럼 {price_column}, 진입 {entry_position}, 청산 {exit_position})")
+            raise ValueError(
+                f"{label}가 0 이하입니다: {price} (컬럼 {price_column}, 진입 {entry_position}, 청산 {exit_position})"
+            )
 
     # **장중을 잴 수 있는지는 가격 컬럼이 말한다.** 종가 계열(지수)에는 고가·저가가 없으므로
     # 그 컬럼 하나로 재며, 그 값은 실제 낙폭보다 얕다 — 같은 조건이 위 손절 경로의 가드다.

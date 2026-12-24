@@ -602,7 +602,9 @@ class TestCoverage:
         track = _outputs(request, slug).summary[KEY_TRACK]
 
         # Then
-        assert track == slug, f"사양 표의 {slug} 픽스처가 다른 매매법({track})을 돌립니다 — METHOD_SPECS 의 fixture 를 고치세요"
+        assert track == slug, (
+            f"사양 표의 {slug} 픽스처가 다른 매매법({track})을 돌립니다 — METHOD_SPECS 의 fixture 를 고치세요"
+        )
 
 
 class TestSummaryColumns:
@@ -894,7 +896,9 @@ class TestPeriods:
         Then: 「제외」가 없다
         """
         # Given / When / Then
-        assert DISPLAY_EXCLUDED not in _outputs(request, slug).performance.columns, f"{slug} 성적표에 제외 컬럼이 남아 있습니다"
+        assert DISPLAY_EXCLUDED not in _outputs(request, slug).performance.columns, (
+            f"{slug} 성적표에 제외 컬럼이 남아 있습니다"
+        )
 
     @_BY_METHOD
     def test_제외_건수는_요약이_대상마다_담는다(self, slug: str, request: pytest.FixtureRequest) -> None:
@@ -1088,9 +1092,9 @@ class TestFilenames:
         from verify_lab.studies.halving_cycle.constants import OUTPUT_FILES as HALVING_CYCLE_FILES
 
         # When / Then
-        assert STATISTICS_FILENAME in set(
-            HALVING_CYCLE_FILES.values()
-        ), f"반감기_사이클의 산출물에 사용자가 보는 이름이 없습니다: {STATISTICS_FILENAME}"
+        assert STATISTICS_FILENAME in set(HALVING_CYCLE_FILES.values()), (
+            f"반감기_사이클의 산출물에 사용자가 보는 이름이 없습니다: {STATISTICS_FILENAME}"
+        )
 
         # 체결 둘은 `execution/constants.py` 가 소유하므로 매매법 전부가 자동으로 같다
         assert {SUMMARY_FILENAME, TRADES_FILENAME} == {"성적표.csv", "거래내역.csv"}
@@ -1131,9 +1135,9 @@ class TestBreakevenMargin:
         expected = (filled[self.WIN_RATE_COLUMN] - filled[self.BREAKEVEN_COLUMN]).round(2)
 
         # Then
-        assert filled[self.MARGIN_COLUMN].tolist() == pytest.approx(
-            expected.tolist(), abs=1e-9
-        ), f"{slug} 성적표의 손익분기 대비가 두 컬럼의 차이와 다릅니다"
+        assert filled[self.MARGIN_COLUMN].tolist() == pytest.approx(expected.tolist(), abs=1e-9), (
+            f"{slug} 성적표의 손익분기 대비가 두 컬럼의 차이와 다릅니다"
+        )
 
     def test_손익분기_승률_바로_뒤에_온다(self, midterm_cycle_outputs: MidtermCycleOutputs) -> None:
         """
@@ -1331,7 +1335,9 @@ class TestWorstHoldColumn:
         """
         measured = table[table["신호"] > 0]
         assert not measured.empty, "표본이 있는 행이 없어 계약을 검사하지 못했습니다"
-        assert not measured[self.COLUMN].isna().any(), "표본이 있는 행에 보유 중 최악이 비어 있습니다 — 매매법이 값을 넘기지 않았습니다"
+        assert not measured[self.COLUMN].isna().any(), (
+            "표본이 있는 행에 보유 중 최악이 비어 있습니다 — 매매법이 값을 넘기지 않았습니다"
+        )
 
 
 class TestIntegerCounts:
@@ -1359,7 +1365,7 @@ class TestIntegerCounts:
 
         # When / Then
         assert set(self.COUNT_COLUMNS) | {DISPLAY_EVENT_COUNT} == owned, (
-            f"건수 컬럼이 어긋납니다 — 손으로 박은 목록 {sorted(self.COUNT_COLUMNS)} · " f"프로덕션 {sorted(owned)}"
+            f"건수 컬럼이 어긋납니다 — 손으로 박은 목록 {sorted(self.COUNT_COLUMNS)} · 프로덕션 {sorted(owned)}"
         )
 
 
@@ -1444,7 +1450,9 @@ class TestRunSummary:
         for name, summary in summaries.items():
             counts = summary[KEY_ROW_COUNTS]
             assert isinstance(counts, dict)
-            assert all(key.endswith(".csv") for key in counts), f"{name} 의 row_counts 키가 파일 이름이 아닙니다: {sorted(counts)}"
+            assert all(key.endswith(".csv") for key in counts), (
+                f"{name} 의 row_counts 키가 파일 이름이 아닙니다: {sorted(counts)}"
+            )
             assert SUMMARY_FILENAME in counts, f"{name} 에 성적표 행 수가 없습니다"
             assert TRADES_FILENAME in counts, f"{name} 에 거래내역 행 수가 없습니다"
 
@@ -1508,9 +1516,9 @@ class TestDatasetFields:
 
         # When / Then
         for dataset in datasets:
-            assert TICKER_SHAPE.fullmatch(
-                dataset.ticker
-            ), f"{slug} 의 데이터셋 ticker {dataset.ticker!r} 가 종목코드 모양이 아닙니다 — 표시 이름이 들어갔는지 보세요"
+            assert TICKER_SHAPE.fullmatch(dataset.ticker), (
+                f"{slug} 의 데이터셋 ticker {dataset.ticker!r} 가 종목코드 모양이 아닙니다 — 표시 이름이 들어갔는지 보세요"
+            )
             assert dataset.label, f"{slug} 의 데이터셋에 표시 이름이 없습니다"
 
 
@@ -1577,9 +1585,9 @@ class TestPriceBasis:
         for slug, ticker in sorted(self.NO_DISTRIBUTION):
             matched = [dataset for dataset in _method_constants(slug).DATASETS if dataset.ticker == ticker]
             assert matched, f"예외 목록의 {slug}:{ticker} 가 그 매매법의 대상에 없습니다 — 예외에서 빼세요"
-            assert all(
-                dataset.file_template not in self.ALLOWED_TEMPLATES for dataset in matched
-            ), f"예외 목록의 {slug}:{ticker} 는 허용 목록 안의 파일을 읽습니다 — 예외에서 빼세요"
+            assert all(dataset.file_template not in self.ALLOWED_TEMPLATES for dataset in matched), (
+                f"예외 목록의 {slug}:{ticker} 는 허용 목록 안의 파일을 읽습니다 — 예외에서 빼세요"
+            )
 
 
 class TestScreenColumn:

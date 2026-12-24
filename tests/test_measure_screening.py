@@ -350,12 +350,12 @@ class TestSingleOwner:
 
         # Then
         assert offenders == {}, f"게이트의 기준값·판정 값을 허용 밖에서 씁니다 — 판정식이 두 벌이 됩니다: {offenders}"
-        assert set(self.GATE_OWNERS) <= set(
-            usage
-        ), f"허용 목록의 파일이 스캔되지 않았습니다 — 옮겼거나 스캔 범위가 틀렸습니다: {sorted(set(self.GATE_OWNERS) - set(usage))}"
-        assert (
-            usage.get(self.GATE_DEFINER) == watched
-        ), f"{self.GATE_DEFINER} 에 게이트 이름·값이 전부 있지 않습니다 — 이 검사가 헛돕니다: {usage.get(self.GATE_DEFINER)}"
+        assert set(self.GATE_OWNERS) <= set(usage), (
+            f"허용 목록의 파일이 스캔되지 않았습니다 — 옮겼거나 스캔 범위가 틀렸습니다: {sorted(set(self.GATE_OWNERS) - set(usage))}"
+        )
+        assert usage.get(self.GATE_DEFINER) == watched, (
+            f"{self.GATE_DEFINER} 에 게이트 이름·값이 전부 있지 않습니다 — 이 검사가 헛돕니다: {usage.get(self.GATE_DEFINER)}"
+        )
 
     def _gate_usage(self, source: str) -> set[str]:
         """소스가 쓰는 게이트 이름과 값 「후보」를 모은다.

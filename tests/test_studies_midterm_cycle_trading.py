@@ -359,7 +359,9 @@ class TestStopNotes:
         following = notes[notes.index(NOTE_STOP_BASE) + 1]
 
         # Then
-        assert following == NOTE_SAMPLE, "가격 손절선 설명의 자리가 바뀌었습니다 — 격자 실행이 좁히기 전 산출물과 달라집니다"
+        assert following == NOTE_SAMPLE, (
+            "가격 손절선 설명의 자리가 바뀌었습니다 — 격자 실행이 좁히기 전 산출물과 달라집니다"
+        )
 
     def test_confirmed_price_stop_gets_the_price_stop_note(
         self, datasets: tuple[Dataset, Dataset], monkeypatch: pytest.MonkeyPatch

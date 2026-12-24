@@ -160,7 +160,9 @@ def entry_windows(
         entry_day = trading_days[entry_position]
         missing = [month for month in ADDITION_MONTHS if (entry_day.year, month) not in last_by_month]
         if missing:
-            raise RuntimeError(f"내부 불변조건 위반: 진입 {entry_day.date()} 의 추가 매수 달이 시세에 없습니다: {missing}월")
+            raise RuntimeError(
+                f"내부 불변조건 위반: 진입 {entry_day.date()} 의 추가 매수 달이 시세에 없습니다: {missing}월"
+            )
 
         window = EntryWindow(
             entry_position=int(entry_position),
@@ -215,7 +217,9 @@ def simulate_split_entry(
     ruled = _rule_fills(method.trigger, window, prices, indicators)
     missing = method.tranches - 1 - len(ruled)
     if missing and fallback == FALLBACK_NONE:
-        raise RuntimeError(f"내부 불변조건 위반: 미체결이 생길 수 없는 방식에서 {missing}몫이 비었습니다 ({method.label})")
+        raise RuntimeError(
+            f"내부 불변조건 위반: 미체결이 생길 수 없는 방식에서 {missing}몫이 비었습니다 ({method.label})"
+        )
 
     rest = [
         (

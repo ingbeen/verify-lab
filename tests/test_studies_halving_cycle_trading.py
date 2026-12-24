@@ -276,7 +276,9 @@ class TestGrid:
         with pytest.raises(RuntimeError, match="BET_DOWN"):
             run_halving_cycle_trading((dataset,))
 
-    def test_거래내역의_일시_격자는_유효_일정마다_한_줄이다(self, trading: TradingOutputs, schedule: PositionSchedule) -> None:
+    def test_거래내역의_일시_격자는_유효_일정마다_한_줄이다(
+        self, trading: TradingOutputs, schedule: PositionSchedule
+    ) -> None:
         """
         목적: 청산일이 정해진 일정만 체결됨을 고정한다 (표본 보존).
 
@@ -293,7 +295,9 @@ class TestGrid:
 class TestFillPrice:
     """체결은 측정 시세의 종가로 들어가고 나온다"""
 
-    def test_무손절_체결은_측정_시세의_종가로_들어가고_나온다(self, trading: TradingOutputs, frame: pd.DataFrame) -> None:
+    def test_무손절_체결은_측정_시세의_종가로_들어가고_나온다(
+        self, trading: TradingOutputs, frame: pd.DataFrame
+    ) -> None:
         """
         목적: 체결이 측정과 같은 시세(종가 대체 뒤)를 읽음을 고정한다 — 무손절은 청산일 종가로 나간다.
 
@@ -314,7 +318,9 @@ class TestFillPrice:
         np.testing.assert_allclose(trades["청산가"], np.round(exit_, PRICE_DECIMALS), atol=0.01)
         np.testing.assert_allclose(trades["수익률(%)"], np.round((exit_ / entry - 1.0) * 100, 2), atol=0.01)
 
-    def test_1단계와_날짜가_같은_체결은_측정과_수익률이_같다(self, trading: TradingOutputs, study: StudyOutputs) -> None:
+    def test_1단계와_날짜가_같은_체결은_측정과_수익률이_같다(
+        self, trading: TradingOutputs, study: StudyOutputs
+    ) -> None:
         """
         목적: 3단계 격자가 1단계 측정과 같은 날을 같은 값으로 잼을 고정한다 — 반감기 달력이 두 벌이 되지 않았다.
 
@@ -338,7 +344,9 @@ class TestFillPrice:
         assert not joined.empty, "1단계와 날짜가 같은 체결이 없어 계약을 검사하지 못했습니다"
         np.testing.assert_allclose(joined["수익률(%)"], (joined[COL_FORWARD_RETURN] * 100).round(2), atol=0.01)
 
-    def test_같은_사이클_칸의_격자기준선은_성적표의_무손절_전체_행과_같다(self, trading: TradingOutputs, study: StudyOutputs) -> None:
+    def test_같은_사이클_칸의_격자기준선은_성적표의_무손절_전체_행과_같다(
+        self, trading: TradingOutputs, study: StudyOutputs
+    ) -> None:
         """
         목적: 격자기준선의 칸 값이 곧 무손절 체결임을 고정한다 — 측정은 칸을 종가 ÷ 종가로 따로 재므로, 체결 쪽의 칸
         선택이나 가격 규칙이 한쪽만 바뀌면 두 표가 같은 칸에서 어긋나는데 예외는 나지 않는다.
@@ -425,7 +433,9 @@ class TestHardForkShare:
         ],
         ids=["포크 전에 나감", "하나를 품음", "둘을 품음", "포크일에 진입", "포크일에 청산"],
     )
-    def test_몫은_품은_포크의_비율과_체결_수익률로_정해진다(self, entry: str, exit_: str, return_rate: float, expected: float) -> None:
+    def test_몫은_품은_포크의_비율과_체결_수익률로_정해진다(
+        self, entry: str, exit_: str, return_rate: float, expected: float
+    ) -> None:
         """
         목적: 하드포크 몫의 산식과 「품었다」의 경계(진입일 < 포크일 ≤ 청산일)를 손으로 계산한 값으로 고정한다.
 
@@ -505,7 +515,9 @@ class TestConfirmedRule:
             assert set(rule[DISPLAY_EXIT_MONTHS]) == {SPLIT_FIRST_SELL_MONTHS}
             assert set(rule["손절선(%)"]) == {NO_STOP_LABEL, STOP_METHOD_LOW_BREAK}
 
-    def test_이탈한_포지션의_저점_이탈_행은_이탈일에_손절선_가격으로_남은_보유를_판_체결이다(self, flat_trading: TradingOutputs) -> None:
+    def test_이탈한_포지션의_저점_이탈_행은_이탈일에_손절선_가격으로_남은_보유를_판_체결이다(
+        self, flat_trading: TradingOutputs
+    ) -> None:
         """
         목적: 산식 고정 — 거래내역 한 줄의 여덟 칸이 포지션 성적이다. 진입가는 평균 매수가, 청산가는 평균 매도가,
             보유 중 최악은 평균 단가 대비 최악(결정 ㊻)이고, 손절로 끝난 포지션은 이탈일 · 사유 「장중손절」이다(결정 64)
@@ -527,7 +539,11 @@ class TestConfirmedRule:
         plain_row = plain[plain["반감기"] == first].iloc[0]
 
         # Then
-        assert (stopped_row["진입일"], stopped_row["청산일"], stopped_row["보유일"]) == ("2014-11-30", "2015-03-10", 100)
+        assert (stopped_row["진입일"], stopped_row["청산일"], stopped_row["보유일"]) == (
+            "2014-11-30",
+            "2015-03-10",
+            100,
+        )
         assert stopped_row["진입가"] == pytest.approx(100.0, abs=0.01)
         assert stopped_row["청산가"] == pytest.approx(58.8, abs=0.01)
         assert stopped_row["수익률(%)"] == pytest.approx(-41.2, abs=0.01)
@@ -556,7 +572,9 @@ class TestConfirmedRule:
         assert rows.loc[PERIOD_ALL, "1차 판정"] == SCREEN_EXCLUDED
         assert set(rows.drop(index=PERIOD_ALL)["1차 판정"]) == {SCREEN_NOT_JUDGED}
 
-    def test_끝나지_않은_포지션은_거래내역에_없고_요약에_폭마다_사유별로_남는다(self, flat_trading: TradingOutputs) -> None:
+    def test_끝나지_않은_포지션은_거래내역에_없고_요약에_폭마다_사유별로_남는다(
+        self, flat_trading: TradingOutputs
+    ) -> None:
         """
         목적: 표본 보존 — 무손절이 끝나지 않은 포지션은 체결이 아니지만 사라지지 않는다. 포지션을 한 번 세고 폭마다 적는다
 
@@ -581,7 +599,9 @@ class TestConfirmedRule:
             }
         ]
 
-    def test_저점_이탈로_판_포지션은_장중손절로_세지고_표본에서_빠진_것은_요약이_센다(self, flat_trading: TradingOutputs) -> None:
+    def test_저점_이탈로_판_포지션은_장중손절로_세지고_표본에서_빠진_것은_요약이_센다(
+        self, flat_trading: TradingOutputs
+    ) -> None:
         """
         목적: 저점 이탈 손절은 성적표의 갭손절 · 장중손절에 세진다 — 어느 손절인지는 `손절선(%)` 의 「저점 이탈」이 말한다.
             무손절이 끝나기 전에 이탈한 포지션은 거래내역에도 성적표에도 없다 — 그 이탈이 체결 산출물에 숫자로 남는 자리가
@@ -634,7 +654,8 @@ class TestConfirmedRule:
 
         # When
         halvings = {
-            method: set(_rule(flat_trading.trades, method)["반감기"]) for method in (NO_STOP_LABEL, STOP_METHOD_LOW_BREAK)
+            method: set(_rule(flat_trading.trades, method)["반감기"])
+            for method in (NO_STOP_LABEL, STOP_METHOD_LOW_BREAK)
         }
         signals = {
             method: _rule(flat_trading.performance, method).set_index("시기").loc[PERIOD_ALL, "신호"]
@@ -646,7 +667,9 @@ class TestConfirmedRule:
         assert last.label not in halvings[STOP_METHOD_LOW_BREAK]
         assert signals == {NO_STOP_LABEL: 3, STOP_METHOD_LOW_BREAK: 3}
 
-    def test_인자_없이_돈_확정_규칙_행은_분할_모듈의_포지션_결과다(self, trading: TradingOutputs, frame: pd.DataFrame) -> None:
+    def test_인자_없이_돈_확정_규칙_행은_분할_모듈의_포지션_결과다(
+        self, trading: TradingOutputs, frame: pd.DataFrame
+    ) -> None:
         """
         목적: 기본 실행(실제 폭)의 확정 규칙 행이 손절 표를 만든 바로 그 결과임을 고정한다 — 체결 조립이 산식을 다시
             쓰지 않는다 (절대 원칙 5)

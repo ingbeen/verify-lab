@@ -321,9 +321,9 @@ class TestMonthLastEntries:
         # Then
         merged = short_result.merge(long_result, on=COL_CYCLE_YEAR, suffixes=("_short", "_long"))
         assert len(merged) == len(short_result), "짧은 입력의 진입 연도가 긴 입력에 전부 있어야 합니다"
-        assert (
-            merged[f"{COL_DATE}_short"] == merged[f"{COL_DATE}_long"]
-        ).all(), "뒤를 잘라낸 입력과 전체 입력의 진입일이 다릅니다 — 미래 데이터를 참조하고 있습니다"
+        assert (merged[f"{COL_DATE}_short"] == merged[f"{COL_DATE}_long"]).all(), (
+            "뒤를 잘라낸 입력과 전체 입력의 진입일이 다릅니다 — 미래 데이터를 참조하고 있습니다"
+        )
 
     def test_거래일_목록이_비면_예외다(self) -> None:
         """
@@ -590,9 +590,9 @@ class TestMonthOffsetExitSchedule:
         usable = short_result[short_result[COL_EXCLUDED_REASON] == REASON_NONE]
         merged = usable.merge(long_result, on=COL_CYCLE_YEAR, suffixes=("_short", "_long"))
         assert len(merged) == len(usable), "짧은 입력의 진입 연도가 긴 입력에 전부 있어야 합니다"
-        assert (
-            merged[f"{COL_EXIT_DATE}_short"] == merged[f"{COL_EXIT_DATE}_long"]
-        ).all(), "뒤를 잘라낸 입력과 전체 입력의 청산일이 다릅니다 — 미래 데이터를 참조하고 있습니다"
+        assert (merged[f"{COL_EXIT_DATE}_short"] == merged[f"{COL_EXIT_DATE}_long"]).all(), (
+            "뒤를 잘라낸 입력과 전체 입력의 청산일이 다릅니다 — 미래 데이터를 참조하고 있습니다"
+        )
 
     def test_진입_표에_필수_컬럼이_없으면_예외다(self) -> None:
         """

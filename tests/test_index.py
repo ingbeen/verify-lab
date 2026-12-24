@@ -360,11 +360,12 @@ def test_규칙_문서는_모두_INDEX_규칙_문서_절에_등록돼_있다() -
 
     unregistered = [path for path in _rule_documents() if path.resolve() not in linked]
 
-    assert linked, f"docs/INDEX.md 에서 「{RULE_TABLE_HEADING}」 절을 찾지 못했습니다 — 절 제목을 바꿨으면 이 테스트의 RULE_TABLE_HEADING 도 고칩니다"
-    assert (
-        not unregistered
-    ), "INDEX 「규칙 문서」 표에 없는 규칙 문서가 있습니다 — docs/INDEX.md 에 행을 더하고 로드 칸에 실리는 때를 적습니다:\n" + "\n".join(
-        f"  - {path.relative_to(PROJECT_ROOT)}" for path in unregistered
+    assert linked, (
+        f"docs/INDEX.md 에서 「{RULE_TABLE_HEADING}」 절을 찾지 못했습니다 — 절 제목을 바꿨으면 이 테스트의 RULE_TABLE_HEADING 도 고칩니다"
+    )
+    assert not unregistered, (
+        "INDEX 「규칙 문서」 표에 없는 규칙 문서가 있습니다 — docs/INDEX.md 에 행을 더하고 로드 칸에 실리는 때를 적습니다:\n"
+        + "\n".join(f"  - {path.relative_to(PROJECT_ROOT)}" for path in unregistered)
     )
 
 
@@ -380,7 +381,9 @@ def test_규칙_문서는_모두_INDEX_규칙_문서_절에_등록돼_있다() -
         ("description: x", None),
     ],
 )
-def test_paths_항목을_YAML_꼴대로_읽고_못_읽은_줄을_남긴다(front_matter: str, expected: tuple[list[str], list[str]] | None) -> None:
+def test_paths_항목을_YAML_꼴대로_읽고_못_읽은_줄을_남긴다(
+    front_matter: str, expected: tuple[list[str], list[str]] | None
+) -> None:
     assert _paths_entries(front_matter) == expected
 
 
@@ -398,7 +401,9 @@ def test_paths_항목을_YAML_꼴대로_읽고_못_읽은_줄을_남긴다(front
         ("./", False),
     ],
 )
-def test_글롭_판정은_파일을_무는_글롭과_빈_등급_폴더만_통과시키고_읽을_수_없는_글롭에서_멈추지_않는다(pattern: str, passes: bool) -> None:
+def test_글롭_판정은_파일을_무는_글롭과_빈_등급_폴더만_통과시키고_읽을_수_없는_글롭에서_멈추지_않는다(
+    pattern: str, passes: bool
+) -> None:
     assert (_glob_problem(pattern) is None) == passes
 
 
@@ -409,7 +414,8 @@ def test_경로_규칙의_paths_는_빠짐없이_읽히고_글롭마다_저장�
     for rule, (globs, unreadable) in rules:
         name = rule.relative_to(PROJECT_ROOT)
         problems += [
-            f'  - {name}: paths 의 이 줄을 읽지 못했습니다 — 항목은 `- "글롭"` 꼴로 한 줄에 하나씩 씁니다: {line.strip()}' for line in unreadable
+            f'  - {name}: paths 의 이 줄을 읽지 못했습니다 — 항목은 `- "글롭"` 꼴로 한 줄에 하나씩 씁니다: {line.strip()}'
+            for line in unreadable
         ]
         if not globs:
             problems.append(f"  - {name}: paths 에 항목이 없습니다")

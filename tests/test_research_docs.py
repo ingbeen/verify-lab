@@ -250,7 +250,8 @@ def test_related_section_exists(doc: Path) -> None:
     """
     text = doc.read_text(encoding="utf-8")
     assert _related_section(text) is not None, (
-        f"「{RELATED_HEADING}」 절이 없습니다: {doc.name}\n" "  결과 문서는 그 검증의 진입점이며 여기서 설계·코드·스크립트·테스트에 도달해야 합니다"
+        f"「{RELATED_HEADING}」 절이 없습니다: {doc.name}\n"
+        "  결과 문서는 그 검증의 진입점이며 여기서 설계·코드·스크립트·테스트에 도달해야 합니다"
     )
 
 
@@ -280,7 +281,8 @@ def test_front_matter_declares_data_period(doc: Path) -> None:
     """
     front = _front_matter(doc.read_text(encoding="utf-8"))
     assert DATA_PERIOD_TOKEN in front, (
-        f"머리말에 「{DATA_PERIOD_TOKEN}」 표기가 없습니다: {doc.name}\n" "  시작일과 종료일, 행 수를 적습니다 (.claude/rules/docs.md)"
+        f"머리말에 「{DATA_PERIOD_TOKEN}」 표기가 없습니다: {doc.name}\n"
+        "  시작일과 종료일, 행 수를 적습니다 (.claude/rules/docs.md)"
     )
 
 
@@ -297,7 +299,9 @@ def test_related_links_resolve(doc: Path) -> None:
     assert section is not None, f"「{RELATED_HEADING}」 절이 없습니다: {doc.name}"
 
     missing = _missing_links(section, doc.parent)
-    assert not missing, f"「관련 파일」 표가 없는 경로를 링크합니다: {doc.name}\n" + "\n".join(f"  - {raw}" for raw in missing)
+    assert not missing, f"「관련 파일」 표가 없는 경로를 링크합니다: {doc.name}\n" + "\n".join(
+        f"  - {raw}" for raw in missing
+    )
 
 
 @pytest.mark.parametrize("doc", RESULT_DOCS, ids=_document_id)

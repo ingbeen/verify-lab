@@ -440,7 +440,9 @@ def window_bands(fills: pd.DataFrame, split_name: str, last_day: pd.Timestamp) -
 
 def _base_close(close: pd.Series, day: pd.Timestamp, name: str) -> float:
     if day not in close.index:
-        raise ValueError(f"{name}({day.strftime(DATE_FORMAT)})의 종가가 시세에 없습니다 — 점을 그 선 위에 앉힐 수 없습니다")
+        raise ValueError(
+            f"{name}({day.strftime(DATE_FORMAT)})의 종가가 시세에 없습니다 — 점을 그 선 위에 앉힐 수 없습니다"
+        )
     return float(close.loc[day])
 
 

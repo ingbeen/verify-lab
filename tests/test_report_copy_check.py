@@ -7,7 +7,9 @@ Dataset = tuple[str, str, int]
 
 
 def _write_manifest(path: Path, files: dict[str, tuple[str, str, int]]) -> Path:
-    payload = {"파일": {name: {"첫날": first, "끝날": last, "행 수": rows} for name, (first, last, rows) in files.items()}}
+    payload = {
+        "파일": {name: {"첫날": first, "끝날": last, "행 수": rows} for name, (first, last, rows) in files.items()}
+    }
     path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
     return path
 
@@ -57,7 +59,9 @@ def test_result_made_from_an_older_copy_is_reported(tmp_path: Path) -> None:
 def test_result_with_only_a_different_row_count_is_reported(tmp_path: Path) -> None:
     manifest = _write_manifest(tmp_path / "manifest.json", {"SPY_adjusted.csv": ("1993-01-29", "2026-11-10", 8504)})
     results = tmp_path / "results"
-    _write_summary(results, "중간선거_사이클", measure=[("SPY_adjusted.csv", "1993-01-29 ~ 2026-11-10", 8503)], trade=[])
+    _write_summary(
+        results, "중간선거_사이클", measure=[("SPY_adjusted.csv", "1993-01-29 ~ 2026-11-10", 8503)], trade=[]
+    )
 
     mismatches = copy_check(results, manifest).mismatches
 

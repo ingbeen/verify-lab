@@ -181,7 +181,9 @@ def stop_level_value(stop_level: float | None, *, measurable: bool) -> float | s
     """
     if not measurable:
         if stop_level is not None:
-            raise RuntimeError(f"내부 불변조건 위반: 장중 손절을 잴 수 없는 대상에 손절선이 왔습니다 (stop_level={stop_level})")
+            raise RuntimeError(
+                f"내부 불변조건 위반: 장중 손절을 잴 수 없는 대상에 손절선이 왔습니다 (stop_level={stop_level})"
+            )
 
         return STOP_NOT_MEASURABLE_LABEL
 

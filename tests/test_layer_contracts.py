@@ -1059,9 +1059,9 @@ class TestStudyPackageComposition:
                     key = (name.split("_")[0], value)
                     previous = seen.setdefault(key, relative)
 
-                    assert (
-                        previous == relative
-                    ), f"{package.name} 의 {value!r} 이 {previous} 와 {relative} 양쪽에 정의돼 있습니다 ({name})"
+                    assert previous == relative, (
+                        f"{package.name} 의 {value!r} 이 {previous} 와 {relative} 양쪽에 정의돼 있습니다 ({name})"
+                    )
 
     def test_검증끼리_서로를_가져오지_않는다(self) -> None:
         """
@@ -1253,7 +1253,9 @@ class TestExecutionLayerComposition:
         offenders = _files_defining(r"^\s*class\s+TradeResult\b")
 
         # Then
-        assert offenders == ["verify_lab/execution/trade_fill.py"], f"체결 결과 타입을 자체 정의한 파일이 있습니다: {offenders}"
+        assert offenders == ["verify_lab/execution/trade_fill.py"], (
+            f"체결 결과 타입을 자체 정의한 파일이 있습니다: {offenders}"
+        )
 
 
 class TestDatasetRecordKeys:
@@ -1618,7 +1620,8 @@ class TestOutputLabelUniqueness:
         listed = "\n".join(f"  {value!r}: {files}" for value, files in sorted(offenders.items()))
 
         assert not offenders, (
-            f"허용목록에 없는 레이블 겹침이 {len(offenders)}종 있습니다:\n{listed}\n" "뜻이 같으면 소유자를 하나로 두고, 뜻이 다르면 이름을 가르세요"
+            f"허용목록에 없는 레이블 겹침이 {len(offenders)}종 있습니다:\n{listed}\n"
+            "뜻이 같으면 소유자를 하나로 두고, 뜻이 다르면 이름을 가르세요"
         )
 
     def test_허용목록이_실제_겹침만_담는다(self) -> None:

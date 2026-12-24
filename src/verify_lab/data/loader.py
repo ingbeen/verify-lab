@@ -105,7 +105,9 @@ def validate_market_data(df: pd.DataFrame, *, max_daily_change_rate: float = MAX
     negative_volume = df[COL_VOLUME] < 0
     if negative_volume.any():
         dates = df.loc[negative_volume, COL_DATE].head().tolist()
-        raise ValueError(f"음수 거래량 발견 - 컬럼: {COL_VOLUME}, 건수: {int(negative_volume.sum())}, 예시 날짜: {dates}")
+        raise ValueError(
+            f"음수 거래량 발견 - 컬럼: {COL_VOLUME}, 건수: {int(negative_volume.sum())}, 예시 날짜: {dates}"
+        )
 
     # 5. 일간 변동 검사. 첫 행은 직전 값이 없어 NaN 이므로 검사 대상에서 빠진다
     change_rate = df[COL_CLOSE].pct_change()

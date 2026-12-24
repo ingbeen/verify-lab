@@ -1320,7 +1320,9 @@ class TestCalendarSplitGrid:
         grid = self._grid()
 
         # Then
-        rows = grid.fills[(grid.fills[COL_CALENDAR_SPLIT] == "나") & (grid.fills[COL_HALVING] == self.HALVINGS[0].label)]
+        rows = grid.fills[
+            (grid.fills[COL_CALENDAR_SPLIT] == "나") & (grid.fills[COL_HALVING] == self.HALVINGS[0].label)
+        ]
         close = self.FRAME.set_index(COL_DATE)[COL_CLOSE]
         expected = {
             SPLIT_SIDE_BUY: (["2019-06-30", "2019-08-31", "2019-10-31"], [5, 7, 9], self.HALVINGS[0].label),
@@ -1501,8 +1503,12 @@ class TestCalendarSplitGrid:
             ((), "폭"),
             (
                 (
-                    CalendarSplit(name="가", buy_tranches=2, buy_last_deadline=7, sell_tranches=3, sell_last_deadline=6),
-                    CalendarSplit(name="가", buy_tranches=3, buy_last_deadline=9, sell_tranches=2, sell_last_deadline=5),
+                    CalendarSplit(
+                        name="가", buy_tranches=2, buy_last_deadline=7, sell_tranches=3, sell_last_deadline=6
+                    ),
+                    CalendarSplit(
+                        name="가", buy_tranches=3, buy_last_deadline=9, sell_tranches=2, sell_last_deadline=5
+                    ),
                 ),
                 "이름",
             ),

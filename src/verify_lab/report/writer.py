@@ -106,7 +106,9 @@ def create_run_directory(track_name: str) -> Path:
     # 바로 오므로, 털지 않으면 `" 역방향"` 같은 값이 그대로 폴더 이름이 된다
     label = track.label.strip()
     if not VALID_TRACK_LABEL.fullmatch(label):
-        raise ValueError(f"폴더 이름으로 쓸 수 없는 한글 이름입니다: {track.label!r} (등록처: src/verify_lab/tracks.py)")
+        raise ValueError(
+            f"폴더 이름으로 쓸 수 없는 한글 이름입니다: {track.label!r} (등록처: src/verify_lab/tracks.py)"
+        )
 
     # **등급도 경로 한 조각이라 같은 강도로 본다.** 위 검사가 `label` 만 보면
     # `grade` 에 `..` 이 든 줄 하나로 산출물 루트 밖을 겨눠 지운다 — 테스트만으로는

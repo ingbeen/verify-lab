@@ -224,7 +224,9 @@ def baseline_entries(trading_days: pd.DatetimeIndex, start: pd.Timestamp) -> pd.
 
     days = trading_days[trading_days >= start]
     if len(days) == 0:
-        raise ValueError(f"기준선 진입일이 하나도 없습니다: 시작일 {start.date()} 이 데이터 마지막 날 {trading_days[-1].date()} 뒤입니다")
+        raise ValueError(
+            f"기준선 진입일이 하나도 없습니다: 시작일 {start.date()} 이 데이터 마지막 날 {trading_days[-1].date()} 뒤입니다"
+        )
 
     return pd.DataFrame({COL_DATE: days})
 
@@ -286,7 +288,9 @@ def exit_schedule(trading_days: pd.DatetimeIndex, entries: pd.DataFrame, hold_mo
     )
 
     excluded = int((schedule[COL_EXCLUDED_REASON] != REASON_NONE).sum())
-    logger.debug(f"청산 일정 산출: 진입 {len(entries):,} × 보유 {len(hold_months)} = {len(schedule):,}행, 제외 {excluded:,}행")
+    logger.debug(
+        f"청산 일정 산출: 진입 {len(entries):,} × 보유 {len(hold_months)} = {len(schedule):,}행, 제외 {excluded:,}행"
+    )
 
     return schedule
 

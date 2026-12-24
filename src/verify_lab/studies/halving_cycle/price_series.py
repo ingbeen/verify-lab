@@ -66,7 +66,8 @@ def replace_zero_volume_closes(market: pd.DataFrame, reference: pd.DataFrame) ->
     if substitutes.isna().any():
         missing = halted_dates[substitutes.isna()]
         raise ValueError(
-            f"거래가 없던 날의 대조 값이 없어 종가를 바꿀 수 없습니다 (대조 계열에 그날이 없다): " f"{[day.date().isoformat() for day in missing]}"
+            f"거래가 없던 날의 대조 값이 없어 종가를 바꿀 수 없습니다 (대조 계열에 그날이 없다): "
+            f"{[day.date().isoformat() for day in missing]}"
         )
 
     # **바꿔 넣는 값은 시세 검증을 다시 지나지 않는다.** 단일 값 계열 로더는 값의 부호를 보지 않으므로(마이너스

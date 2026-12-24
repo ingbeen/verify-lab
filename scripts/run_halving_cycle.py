@@ -148,7 +148,8 @@ def parse_args() -> argparse.Namespace:
         "--repeats",
         type=int,
         default=DEFAULT_REPEAT_COUNT,
-        help=f"무작위 뽑기 대조 반복 수 (기본값: {DEFAULT_REPEAT_COUNT}). 표본이 하한 이상인 칸에만 검정이 붙는다 — " "1단계 격자는 전 칸이 하한 미만이다",
+        help=f"무작위 뽑기 대조 반복 수 (기본값: {DEFAULT_REPEAT_COUNT}). 표본이 하한 이상인 칸에만 검정이 붙는다 — "
+        "1단계 격자는 전 칸이 하한 미만이다",
     )
     parser.add_argument(
         "--seed",
